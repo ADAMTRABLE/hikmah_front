@@ -1,4 +1,4 @@
-.callback-page {
+.legacy .callback-page {
   min-height: calc(100vh - 80px);
   display: flex;
   align-items: center;
@@ -7,7 +7,7 @@
   background: var(--light-bg);
 }
 
-.callback-card {
+.legacy .callback-card {
   width: 100%;
   max-width: 440px;
   background: var(--light);
@@ -17,7 +17,7 @@
   text-align: center;
 }
 
-.callback-icon {
+.legacy .callback-icon {
   width: 72px;
   height: 72px;
   border-radius: 50%;
@@ -28,23 +28,23 @@
   font-size: 2rem;
 }
 
-.callback-icon.checking {
+.legacy .callback-icon.checking {
   background: rgba(2, 113, 115, 0.1);
   color: var(--primary);
   animation: pulse 1.4s ease-in-out infinite;
 }
 
-.callback-icon.success {
+.legacy .callback-icon.success {
   background: #f0fdf4;
   color: #16a34a;
 }
 
-.callback-icon.pending {
+.legacy .callback-icon.pending {
   background: #fffbeb;
   color: #d97706;
 }
 
-.callback-icon.failed {
+.legacy .callback-icon.failed {
   background: #fef2f2;
   color: #dc2626;
 }
@@ -54,21 +54,21 @@
   50% { transform: scale(1.08); opacity: 0.8; }
 }
 
-.callback-card h2 {
+.legacy .callback-card h2 {
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--text);
   margin-bottom: 0.6rem;
 }
 
-.callback-card p {
+.legacy .callback-card p {
   color: var(--text-light);
   font-size: 0.92rem;
   line-height: 1.55;
   margin-bottom: 1.75rem;
 }
 
-.callback-btn {
+.legacy .callback-btn {
   padding: 0.85rem 1.8rem;
   border: none;
   border-radius: 12px;
@@ -81,11 +81,11 @@
   transition: transform 0.15s ease;
 }
 
-.callback-btn:hover {
+.legacy .callback-btn:hover {
   transform: translateY(-1px);
 }
 
-.callback-btn.secondary {
+.legacy .callback-btn.secondary {
   background: var(--light-bg);
   color: var(--primary-dark);
   box-shadow: none;

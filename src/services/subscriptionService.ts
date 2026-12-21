@@ -43,8 +43,8 @@ export interface SubscriptionConfig {
 }
 
 const subscriptionService = {
-  async initiate(code?: string): Promise<InitiateResponse> {
-    const response = await api.post('/api/v1/subscription/initiate/', code ? { code } : {})
+  async initiate(code?: string, plan?: string, billing_cycle?: string): Promise<InitiateResponse> {
+    const response = await api.post('/api/v1/subscription/initiate/', { code, plan, billing_cycle })
     return response.data
   },
 

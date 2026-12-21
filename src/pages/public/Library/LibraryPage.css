@@ -11,27 +11,27 @@
   --border-radius: 8px;
 }
 
-* {
+.legacy * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
+.legacy {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
   color: #333;
   background-color: #f8f9fa;
 }
 
-.container {
+.legacy .container {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
 /* Library Hero */
-.library-hero {
+.legacy .library-hero {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
   color: white;
   text-align: center;
@@ -39,19 +39,19 @@ body {
   margin-bottom: 30px;
 }
 
-.library-hero h1 {
+.legacy .library-hero h1 {
   font-size: 2.5rem;
   margin-bottom: 15px;
 }
 
-.library-hero p {
+.legacy .library-hero p {
   font-size: 1.2rem;
   max-width: 700px;
   margin: 0 auto 20px;
   opacity: 0.9;
 }
 
-.arabic-hero {
+.legacy .arabic-hero {
   font-family: 'Traditional Arabic', 'Scheherazade New', serif;
   font-size: 2rem;
   margin: 20px 0;
@@ -59,7 +59,7 @@ body {
 }
 
 /* Library Tabs */
-.library-tabs {
+.legacy .library-tabs {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -68,7 +68,7 @@ body {
   padding: 0 20px;
 }
 
-.library-tab {
+.legacy .library-tab {
   padding: 10px 20px;
   background: white;
   border: 1px solid var(--light-gray);
@@ -78,26 +78,26 @@ body {
   transition: all 0.2s;
 }
 
-.library-tab:hover {
+.legacy .library-tab:hover {
   border-color: var(--primary);
   color: var(--primary);
 }
 
-.library-tab.active {
+.legacy .library-tab.active {
   background: var(--primary);
   color: white;
   border-color: var(--primary);
 }
 
 /* Library Container */
-.library-container {
+.legacy .library-container {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 20px 40px;
 }
 
 /* Search Section */
-.search-section {
+.legacy .search-section {
   background: white;
   border-radius: var(--border-radius);
   padding: 20px;
@@ -105,17 +105,17 @@ body {
   margin-bottom: 30px;
 }
 
-.search-section h2 {
+.legacy .search-section h2 {
   margin-bottom: 15px;
   color: var(--dark);
 }
 
-.search-bar {
+.legacy .search-bar {
   display: flex;
   margin-bottom: 20px;
 }
 
-.search-bar input {
+.legacy .search-bar input {
   flex: 1;
   padding: 12px 15px;
   border: 1px solid var(--light-gray);
@@ -123,7 +123,7 @@ body {
   font-size: 1rem;
 }
 
-.search-btn {
+.legacy .search-btn {
   padding: 0 20px;
   background: var(--primary);
   color: white;
@@ -132,13 +132,13 @@ body {
   cursor: pointer;
 }
 
-.filter-options {
+.legacy .filter-options {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.filter-btn {
+.legacy .filter-btn {
   padding: 8px 15px;
   background: var(--light);
   border: 1px solid var(--light-gray);
@@ -148,19 +148,19 @@ body {
   transition: all 0.2s;
 }
 
-.filter-btn:hover {
+.legacy .filter-btn:hover {
   border-color: var(--primary);
   color: var(--primary);
 }
 
-.filter-btn.active {
+.legacy .filter-btn.active {
   background: var(--primary);
   color: white;
   border-color: var(--primary);
 }
 
 /* Quran Layout */
-.quran-layout {
+.legacy .quran-layout {
   display: grid;
   grid-template-columns: 260px 1fr;
   gap: 25px;
@@ -168,7 +168,7 @@ body {
   align-items: start;
 }
 
-.surah-list {
+.legacy .surah-list {
   background: white;
   border-radius: var(--border-radius);
   padding: 20px;
@@ -177,19 +177,19 @@ body {
   top: 20px;
 }
 
-.surah-list h3 {
+.legacy .surah-list h3 {
   margin-bottom: 15px;
   color: var(--primary);
   padding-bottom: 10px;
   border-bottom: 1px solid var(--light-gray);
 }
 
-.surah-search {
+.legacy .surah-search {
   position: relative;
   margin-bottom: 14px;
 }
 
-.surah-search i {
+.legacy .surah-search i {
   position: absolute;
   left: 12px;
   top: 50%;
@@ -198,7 +198,7 @@ body {
   font-size: 0.85rem;
 }
 
-.surah-search input {
+.legacy .surah-search input {
   width: 100%;
   padding: 9px 12px 9px 32px;
   border: 1px solid var(--light-gray);
@@ -208,26 +208,26 @@ body {
   transition: border-color 0.2s;
 }
 
-.surah-search input:focus {
+.legacy .surah-search input:focus {
   border-color: var(--primary);
 }
 
-.surah-scroll {
+.legacy .surah-scroll {
   max-height: 520px;
   overflow-y: auto;
   padding-right: 4px;
 }
 
-.surah-scroll::-webkit-scrollbar {
+.legacy .surah-scroll::-webkit-scrollbar {
   width: 6px;
 }
 
-.surah-scroll::-webkit-scrollbar-thumb {
+.legacy .surah-scroll::-webkit-scrollbar-thumb {
   background: var(--light-gray);
   border-radius: 10px;
 }
 
-.surah-item {
+.legacy .surah-item {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -243,16 +243,16 @@ body {
   font-size: 0.9rem;
 }
 
-.surah-item:hover {
+.legacy .surah-item:hover {
   background: #e9ecef;
 }
 
-.surah-item.active {
+.legacy .surah-item.active {
   background: var(--primary);
   color: white;
 }
 
-.surah-number {
+.legacy .surah-number {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -265,15 +265,15 @@ body {
   flex-shrink: 0;
 }
 
-.surah-item.active .surah-number {
+.legacy .surah-item.active .surah-number {
   background: rgba(255,255,255,0.25);
 }
 
-.surah-name {
+.legacy .surah-name {
   flex: 1;
 }
 
-.surah-dot {
+.legacy .surah-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -281,7 +281,7 @@ body {
   flex-shrink: 0;
 }
 
-.resource-display-header {
+.legacy .resource-display-header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -290,26 +290,26 @@ body {
   border-bottom: 2px solid var(--light-gray);
 }
 
-.resource-display-header h3 {
+.legacy .resource-display-header h3 {
   color: var(--primary);
   font-size: 1.5rem;
   margin: 0;
 }
 
-.resource-count {
+.legacy .resource-count {
   color: var(--gray);
   font-size: 0.9rem;
 }
 
-.resource-shelf {
+.legacy .resource-shelf {
   margin-bottom: 36px;
 }
 
-.resource-shelf:last-child {
+.legacy .resource-shelf:last-child {
   margin-bottom: 0;
 }
 
-.shelf-title {
+.legacy .shelf-title {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -320,25 +320,25 @@ body {
   border-bottom: 1px solid var(--light-gray);
 }
 
-.shelf-title i {
+.legacy .shelf-title i {
   color: var(--primary);
 }
 
 /* Subcategory Tabs */
-.subcategory-tabs {
+.legacy .subcategory-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 20px;
 }
 
-.subcategory-tabs h3 {
+.legacy .subcategory-tabs h3 {
   width: 100%;
   margin-bottom: 10px;
   color: var(--dark);
 }
 
-.subcategory-tab {
+.legacy .subcategory-tab {
   padding: 8px 15px;
   background: white;
   border: 1px solid var(--light-gray);
@@ -348,26 +348,26 @@ body {
   transition: all 0.2s;
 }
 
-.subcategory-tab:hover {
+.legacy .subcategory-tab:hover {
   border-color: var(--primary);
   color: var(--primary);
 }
 
-.subcategory-tab.active {
+.legacy .subcategory-tab.active {
   background: var(--primary);
   color: white;
   border-color: var(--primary);
 }
 
 /* Resource Grid */
-.resource-grid {
+.legacy .resource-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 25px;
   margin-bottom: 8px;
 }
 
-.resource-card {
+.legacy .resource-card {
   background: white;
   border-radius: var(--border-radius);
   overflow: hidden;
@@ -375,34 +375,34 @@ body {
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.resource-card:hover {
+.legacy .resource-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
-.resource-header {
+.legacy .resource-header {
   padding: 15px;
   position: relative;
   height: 80px;
 }
 
-.resource-header.video {
+.legacy .resource-header.video {
   background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
 }
 
-.resource-header.pdf {
+.legacy .resource-header.pdf {
   background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
 }
 
-.resource-header.audio {
+.legacy .resource-header.audio {
   background: linear-gradient(135deg, #45b7d1 0%, #96c93d 100%);
 }
 
-.resource-header.article {
+.legacy .resource-header.article {
   background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
 }
 
-.resource-icon {
+.legacy .resource-icon {
   position: absolute;
   top: 15px;
   left: 15px;
@@ -417,7 +417,7 @@ body {
   font-size: 1.2rem;
 }
 
-.resource-category {
+.legacy .resource-category {
   position: absolute;
   bottom: 15px;
   right: 15px;
@@ -429,23 +429,23 @@ body {
   font-weight: 500;
 }
 
-.resource-body {
+.legacy .resource-body {
   padding: 20px;
 }
 
-.resource-body h3 {
+.legacy .resource-body h3 {
   margin-bottom: 10px;
   color: var(--dark);
   font-size: 1.2rem;
 }
 
-.resource-author {
+.legacy .resource-author {
   display: flex;
   align-items: center;
   margin-bottom: 15px;
 }
 
-.author-avatar {
+.legacy .author-avatar {
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -458,14 +458,14 @@ body {
   margin-right: 10px;
 }
 
-.resource-description {
+.legacy .resource-description {
   color: var(--gray);
   margin-bottom: 15px;
   font-size: 0.95rem;
   line-height: 1.5;
 }
 
-.resource-meta {
+.legacy .resource-meta {
   display: flex;
   justify-content: space-between;
   margin-bottom: 15px;
@@ -473,18 +473,18 @@ body {
   color: var(--gray);
 }
 
-.resource-meta span {
+.legacy .resource-meta span {
   display: flex;
   align-items: center;
   gap: 5px;
 }
 
-.resource-actions {
+.legacy .resource-actions {
   display: flex;
   gap: 10px;
 }
 
-.action-btn {
+.legacy .action-btn {
   flex: 1;
   padding: 8px 12px;
   background: var(--light);
@@ -501,24 +501,24 @@ body {
   transition: all 0.2s;
 }
 
-.action-btn:hover {
+.legacy .action-btn:hover {
   background: var(--primary);
   color: white;
   border-color: var(--primary);
 }
 
-button.action-btn.locked-action {
+.legacy button.action-btn.locked-action {
   width: 100%;
   font-family: inherit;
   cursor: pointer;
 }
 
-button.action-btn.locked-action:hover {
+.legacy button.action-btn.locked-action:hover {
   background: var(--secondary);
   border-color: var(--secondary);
 }
 
-.no-resources {
+.legacy .no-resources {
   grid-column: 1 / -1;
   text-align: center;
   padding: 40px;
@@ -527,54 +527,54 @@ button.action-btn.locked-action:hover {
 }
 
 /* Submission Section */
-.submission-section {
+.legacy .submission-section {
   background: white;
   border-radius: var(--border-radius);
   padding: 30px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-.section-header {
+.legacy .section-header {
   text-align: center;
   margin-bottom: 30px;
 }
 
-.section-header h2 {
+.legacy .section-header h2 {
   color: var(--dark);
   margin-bottom: 15px;
 }
 
-.section-header p {
+.legacy .section-header p {
   color: var(--gray);
   max-width: 700px;
   margin: 0 auto;
 }
 
-.submission-form {
+.legacy .submission-form {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
 
-.form-group {
+.legacy .form-group {
   display: flex;
   flex-direction: column;
 }
 
-.form-group.full-width {
+.legacy .form-group.full-width {
   grid-column: 1 / -1;
 }
 
-.form-group label {
+.legacy .form-group label {
   margin-bottom: 8px;
   font-weight: 500;
 }
 
-.form-group label span {
+.legacy .form-group label span {
   color: #e74c3c;
 }
 
-.form-control {
+.legacy .form-control {
   padding: 12px 15px;
   border: 1px solid var(--light-gray);
   border-radius: var(--border-radius);
@@ -582,12 +582,12 @@ button.action-btn.locked-action:hover {
   font-family: inherit;
 }
 
-.form-control:focus {
+.legacy .form-control:focus {
   outline: none;
   border-color: var(--primary);
 }
 
-.form-section-title {
+.legacy .form-section-title {
   grid-column: 1 / -1;
   color: var(--primary);
   margin-bottom: 15px;
@@ -595,7 +595,7 @@ button.action-btn.locked-action:hover {
   border-bottom: 1px solid var(--light-gray);
 }
 
-.file-upload {
+.legacy .file-upload {
   border: 2px dashed var(--light-gray);
   border-radius: var(--border-radius);
   padding: 30px;
@@ -604,30 +604,30 @@ button.action-btn.locked-action:hover {
   transition: all 0.2s;
 }
 
-.file-upload:hover {
+.legacy .file-upload:hover {
   border-color: var(--primary);
 }
 
-.file-upload i {
+.legacy .file-upload i {
   font-size: 2.5rem;
   color: var(--gray);
   margin-bottom: 15px;
 }
 
-.file-upload h3 {
+.legacy .file-upload h3 {
   margin-bottom: 10px;
   color: var(--dark);
 }
 
-.file-upload p {
+.legacy .file-upload p {
   color: var(--gray);
 }
 
-.file-input {
+.legacy .file-input {
   display: none;
 }
 
-.submit-btn {
+.legacy .submit-btn {
   grid-column: 1 / -1;
   padding: 15px;
   background: var(--primary);
@@ -644,18 +644,18 @@ button.action-btn.locked-action:hover {
   transition: background-color 0.2s;
 }
 
-.submit-btn:hover {
+.legacy .submit-btn:hover {
   background: var(--primary-light);
 }
 
 /* Footer */
-footer {
+.legacy footer {
   background: var(--dark);
   color: white;
   padding: 60px 20px 30px;
 }
 
-.footer-content {
+.legacy .footer-content {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
@@ -664,25 +664,25 @@ footer {
   margin-bottom: 40px;
 }
 
-.footer-column h3 {
+.legacy .footer-column h3 {
   margin-bottom: 20px;
   color: var(--secondary);
 }
 
-.footer-column p {
+.legacy .footer-column p {
   margin-bottom: 15px;
   line-height: 1.6;
 }
 
-.footer-column ul {
+.legacy .footer-column ul {
   list-style: none;
 }
 
-.footer-column ul li {
+.legacy .footer-column ul li {
   margin-bottom: 10px;
 }
 
-.footer-column ul li a {
+.legacy .footer-column ul li a {
   color: white;
   text-decoration: none;
   display: flex;
@@ -691,11 +691,11 @@ footer {
   transition: color 0.2s;
 }
 
-.footer-column ul li a:hover {
+.legacy .footer-column ul li a:hover {
   color: var(--secondary);
 }
 
-.copyright {
+.legacy .copyright {
   text-align: center;
   padding-top: 30px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -703,85 +703,85 @@ footer {
   font-size: 0.9rem;
 }
 
-.copyright i {
+.legacy .copyright i {
   color: #e74c3c;
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .library-hero h1 {
+  .legacy .library-hero h1 {
     font-size: 2rem;
   }
   
-  .arabic-hero {
+  .legacy .arabic-hero {
     font-size: 1.5rem;
   }
   
-  .submission-form {
+  .legacy .submission-form {
     grid-template-columns: 1fr;
   }
   
-  .resource-grid {
+  .legacy .resource-grid {
     grid-template-columns: 1fr;
   }
   
-  .filter-options {
+  .legacy .filter-options {
     justify-content: center;
   }
 }
 
 @media (max-width: 576px) {
-  .library-tabs {
+  .legacy .library-tabs {
     flex-direction: column;
     align-items: center;
   }
   
-  .library-tab {
+  .legacy .library-tab {
     width: 100%;
     text-align: center;
   }
   
-  .search-bar {
+  .legacy .search-bar {
     flex-direction: column;
   }
   
-  .search-bar input {
+  .legacy .search-bar input {
     border-radius: var(--border-radius) var(--border-radius) 0 0;
   }
   
-  .search-btn {
+  .legacy .search-btn {
     border-radius: 0 0 var(--border-radius) var(--border-radius);
     padding: 12px;
   }
   
-  .resource-actions {
+  .legacy .resource-actions {
     flex-direction: column;
   }
 }
 
-.resource-display {
+.legacy .resource-display {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.lock-badge {
+.legacy .lock-badge {
   margin-left: 6px;
   font-size: 0.75rem;
   opacity: 0.85;
 }
 
 @media (max-width: 992px) {
-  .quran-layout {
+  .legacy .quran-layout {
     grid-template-columns: 1fr;
   }
 
-  .surah-list {
+  .legacy .surah-list {
     position: static;
     order: 2;
   }
 
-  .surah-scroll {
+  .legacy .surah-scroll {
     max-height: 320px;
   }
 }

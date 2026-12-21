@@ -9,6 +9,8 @@ export interface RegisterData {
   contact: string
   location: string
   date_of_birth: string
+  profession?: string
+  occupation?: string
 }
 
 export interface LoginData {

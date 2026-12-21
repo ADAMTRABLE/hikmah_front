@@ -1,0 +1,7 @@
+/* Brings the older screens into the new look */
+.legacy { font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--ivory); }
+.legacy h1, .legacy h2, .legacy h3 { font-family: var(--display); color: var(--deep); }
+.legacy .hero, .legacy .library-hero, .legacy .my-learning-hero, .legacy .course-hero { background: var(--deep); }
+.legacy .hero h1, .legacy .library-hero h1, .legacy .my-learning-hero h1, .legacy .course-hero h1 { color: var(--ivory); }
+.portal .navlinks a.active:not(.btn) { color: var(--teal); font-weight: 750; }
+.portal { font-family: Inter, system-ui, sans-serif; }

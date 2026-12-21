@@ -1,0 +1,4 @@
+import Inkwell from '../Inkwell'
+export default function Library() {
+  return <div className={"pageview"}><section className={"page-banner"}><div aria-hidden={"true"} className={"flowphotos"}><span  /><span  /><span  /></div><div className={"wrap"}><div className={"eyebrow"}>{"Hikmah Inkwell"}</div><h1 >{"Library"}</h1></div></section><Inkwell /><dialog aria-labelledby={"reader-title"} className={"article-reader"} id={"article-reader"}><div className={"reader-head"}><div ><div className={"eyebrow"} id={"reader-category"}>{"Hikmah Inkwell"}</div><h2 id={"reader-title"} /><p className={"article-byline"} id={"reader-meta"} /></div><button aria-label={"Close article"} className={"lecture-player-close"} type={"button"}>{"×"}</button></div><div className={"article-text"} id={"reader-body"} /><button className={"btn secondary reader-close"} type={"button"}>{"Back to Library"}</button></dialog></div>
+}

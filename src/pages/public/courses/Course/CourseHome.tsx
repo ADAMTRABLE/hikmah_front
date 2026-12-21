@@ -201,39 +201,6 @@ const CourseHome = () => {
           </div>
         )}
       </section>
-
-      {/* Footer */}
-      <footer>
-        <div className="footer-content">
-          <div className="footer-column">
-            <h3>Hikmah Institute</h3>
-            <p>Premier online Islamic education platform providing authentic knowledge with qualified scholars.</p>
-            <p>"Seeking knowledge is obligatory upon every Muslim."</p>
-          </div>
-          <div className="footer-column">
-            <h3>Quick Links</h3>
-            <ul>
-              <li><a href="#">About Us</a></li>
-              <li><a href="#">Courses</a></li>
-              <li><a href="#">Faculty</a></li>
-              <li><a href="#">Events</a></li>
-              <li><a href="#">Library</a></li>
-            </ul>
-          </div>
-          <div className="footer-column">
-            <h3>Contact Us</h3>
-            <ul>
-              <li><i className="fas fa-envelope"></i> contact@Hikmah.edu</li>
-              <li><i className="fas fa-phone"></i> +1 (234) 567-8900</li>
-              <li><i className="fas fa-map-marker-alt"></i> 123 Knowledge Street, Islamic City</li>
-            </ul>
-          </div>
-        </div>
-        <div className="copyright">
-          <p>&copy; {new Date().getFullYear()} Hikmah Premier Institute. All rights reserved.</p>
-          <p>Designed with <i className="fas fa-heart"></i> for the Ummah</p>
-        </div>
-      </footer>
     </div>
   );
 };

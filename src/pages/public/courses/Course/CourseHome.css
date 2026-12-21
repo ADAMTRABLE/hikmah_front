@@ -11,14 +11,14 @@
   --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-* {
+.legacy * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   font-family: 'Poppins', 'Noto Naskh Arabic', sans-serif;
 }
 
-.course-home {
+.legacy .course-home {
   background-color: var(--light-bg);
   color: var(--text);
   background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23027173" opacity="0.03"/><path d="M20,20 Q50,5 80,20 T100,50 Q85,80 50,100 T0,50 Q15,20 50,0 T100,20" fill="none" stroke="%23027173" stroke-width="0.5" opacity="0.1"/></svg>');
@@ -26,7 +26,7 @@
 }
 
 /* Header Styles */
-header {
+.legacy header {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
   color: white;
   padding: 0.8rem 2rem;
@@ -39,40 +39,40 @@ header {
   z-index: 100;
 }
 
-.logo {
+.legacy .logo {
   display: flex;
   align-items: center;
   gap: 15px;
 }
 
-.logo-icon {
+.legacy .logo-icon {
   font-size: 2.2rem;
   color: var(--secondary);
 }
 
-.logo-text {
+.legacy .logo-text {
   display: flex;
   flex-direction: column;
 }
 
-.logo-text h1 {
+.legacy .logo-text h1 {
   font-size: 1.6rem;
   font-weight: 700;
   letter-spacing: 0.5px;
 }
 
-.logo-text span {
+.legacy .logo-text span {
   font-size: 0.9rem;
   opacity: 0.9;
   font-weight: 300;
 }
 
-.nav-links {
+.legacy .nav-links {
   display: flex;
   gap: 25px;
 }
 
-.nav-links a {
+.legacy .nav-links a {
   color: white;
   text-decoration: none;
   font-weight: 500;
@@ -84,11 +84,11 @@ header {
   transition: all 0.3s;
 }
 
-.nav-links a:hover, .nav-links a.active {
+.legacy .nav-links a:hover, .legacy .nav-links a.active {
   background: rgba(255, 255, 255, 0.15);
 }
 
-.logo-placeholder {
+.legacy .logo-placeholder {
   height: 70px;
   width: 70px;
   background: var(--secondary);
@@ -102,7 +102,7 @@ header {
 }
 
 /* Hero Section */
-.hero {
+.legacy .hero {
   background: linear-gradient(rgba(2, 113, 115, 0.9), rgba(1, 90, 90, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23d4af37" opacity="0.1"/><path d="M20,20 Q50,5 80,20 T100,50 Q85,80 50,100 T0,50 Q15,20 50,0 T100,20" fill="none" stroke="%23d4af37" stroke-width="0.5" opacity="0.2"/></svg>');
   background-size: cover;
   color: white;
@@ -111,13 +111,13 @@ header {
   margin-bottom: 50px;
 }
 
-.hero h1 {
+.legacy .hero h1 {
   font-size: 3rem;
   margin-bottom: 20px;
   font-weight: 700;
 }
 
-.hero p {
+.legacy .hero p {
   font-size: 1.2rem;
   max-width: 800px;
   margin: 0 auto 30px;
@@ -125,7 +125,7 @@ header {
   line-height: 1.6;
 }
 
-.arabic-hero {
+.legacy .arabic-hero {
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 2.5rem;
   margin: 30px 0;
@@ -136,26 +136,26 @@ header {
 }
 
 /* Categories Section */
-.categories {
+.legacy .categories {
   max-width: 1200px;
   margin: 0 auto 50px;
   padding: 0 20px;
 }
 
-.section-title {
+.legacy .section-title {
   text-align: center;
   margin-bottom: 40px;
   position: relative;
 }
 
-.section-title h2 {
+.legacy .section-title h2 {
   font-size: 2.2rem;
   color: var(--primary-dark);
   display: inline-block;
   padding-bottom: 15px;
 }
 
-.section-title h2:after {
+.legacy .section-title h2:after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -167,7 +167,7 @@ header {
   border-radius: 2px;
 }
 
-.category-tabs {
+.legacy .category-tabs {
   display: flex;
   justify-content: center;
   gap: 15px;
@@ -175,7 +175,7 @@ header {
   flex-wrap: wrap;
 }
 
-.tab-btn {
+.legacy .tab-btn {
   padding: 12px 30px;
   background: white;
   border: 2px solid var(--primary);
@@ -187,20 +187,20 @@ header {
   font-size: 1.05rem;
 }
 
-.tab-btn:hover, .tab-btn.active {
+.legacy .tab-btn:hover, .legacy .tab-btn.active {
   background: var(--primary);
   color: white;
   transform: translateY(-3px);
   box-shadow: 0 5px 15px rgba(2, 113, 115, 0.3);
 }
 
-.courses-grid {
+.legacy .courses-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   gap: 30px;
 }
 
-.course-card {
+.legacy .course-card {
   background: white;
   border-radius: 15px;
   overflow: hidden;
@@ -209,30 +209,30 @@ header {
   position: relative;
 }
 
-.course-card:hover {
+.legacy .course-card:hover {
   transform: translateY(-10px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
 }
 
-.course-cover {
+.legacy .course-cover {
   position: relative;
   height: 180px;
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
   overflow: hidden;
 }
 
-.course-cover img {
+.legacy .course-cover img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.4s ease;
 }
 
-.course-card:hover .course-cover img {
+.legacy .course-card:hover .course-cover img {
   transform: scale(1.06);
 }
 
-.course-cover-fallback {
+.legacy .course-cover-fallback {
   width: 100%;
   height: 100%;
   display: flex;
@@ -242,14 +242,14 @@ header {
   font-size: 2.8rem;
 }
 
-.course-cover-overlay {
+.legacy .course-cover-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%);
   pointer-events: none;
 }
 
-.course-category-badge {
+.legacy .course-category-badge {
   position: absolute;
   top: 14px;
   left: 14px;
@@ -264,7 +264,7 @@ header {
   z-index: 1;
 }
 
-.course-tag-badge {
+.legacy .course-tag-badge {
   position: absolute;
   top: 14px;
   right: 14px;
@@ -277,18 +277,18 @@ header {
   z-index: 1;
 }
 
-.course-body {
+.legacy .course-body {
   padding: 22px 24px 26px;
 }
 
-.course-body h3 {
+.legacy .course-body h3 {
   font-size: 1.25rem;
   color: var(--text);
   margin-bottom: 8px;
   line-height: 1.3;
 }
 
-.course-description {
+.legacy .course-description {
   margin-bottom: 18px;
   line-height: 1.65;
   color: var(--text-light);
@@ -299,7 +299,7 @@ header {
   overflow: hidden;
 }
 
-.course-meta {
+.legacy .course-meta {
   display: flex;
   justify-content: space-between;
   margin-bottom: 22px;
@@ -308,20 +308,20 @@ header {
   gap: 8px;
 }
 
-.meta-item {
+.legacy .meta-item {
   text-align: center;
   flex: 1;
   min-width: 0;
 }
 
-.meta-item i {
+.legacy .meta-item i {
   color: var(--primary);
   font-size: 1.1rem;
   margin-bottom: 6px;
   display: block;
 }
 
-.meta-item span {
+.legacy .meta-item span {
   display: block;
   font-size: 0.82rem;
   color: var(--text-light);
@@ -330,7 +330,7 @@ header {
   white-space: nowrap;
 }
 
-.enroll-btn {
+.legacy .enroll-btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -349,21 +349,21 @@ header {
   text-decoration: none;
 }
 
-.enroll-btn:hover {
+.legacy .enroll-btn:hover {
   transform: translateY(-3px);
   box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
 }
 
-.enroll-btn i {
+.legacy .enroll-btn i {
   transition: transform 0.25s ease;
 }
 
-.enroll-btn:hover i {
+.legacy .enroll-btn:hover i {
   transform: translateX(3px);
 }
 
 /* Footer */
-footer {
+.legacy footer {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
   color: white;
   padding: 40px 0 20px;
@@ -371,7 +371,7 @@ footer {
   margin-top: 50px;
 }
 
-.footer-content {
+.legacy .footer-content {
   display: flex;
   justify-content: space-around;
   max-width: 1200px;
@@ -379,18 +379,18 @@ footer {
   padding: 0 20px;
 }
 
-.footer-column {
+.legacy .footer-column {
   flex: 1;
   padding: 0 15px;
 }
 
-.footer-column h3 {
+.legacy .footer-column h3 {
   margin-bottom: 20px;
   position: relative;
   padding-bottom: 10px;
 }
 
-.footer-column h3:after {
+.legacy .footer-column h3:after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -401,11 +401,11 @@ footer {
   background: var(--secondary);
 }
 
-.footer-column ul {
+.legacy .footer-column ul {
   list-style: none;
 }
 
-.footer-column ul li {
+.legacy .footer-column ul li {
   margin-bottom: 10px;
   display: flex;
   align-items: center;
@@ -413,62 +413,62 @@ footer {
   justify-content: center;
 }
 
-.footer-column ul li a {
+.legacy .footer-column ul li a {
   color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
   transition: all 0.3s;
 }
 
-.footer-column ul li a:hover {
+.legacy .footer-column ul li a:hover {
   color: var(--secondary);
   padding-left: 5px;
 }
 
-.copyright {
+.legacy .copyright {
   padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 0.9rem;
   opacity: 0.8;
 }
 
-.copyright .fa-heart {
+.legacy .copyright .fa-heart {
   color: var(--secondary);
 }
 
 /* Responsive Design */
 @media (max-width: 992px) {
-  .courses-grid {
+  .legacy .courses-grid {
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   }
   
-  .footer-content {
+  .legacy .footer-content {
     flex-wrap: wrap;
   }
   
-  .footer-column {
+  .legacy .footer-column {
     flex: 0 0 50%;
     margin-bottom: 30px;
   }
 }
 
 @media (max-width: 768px) {
-  .nav-links {
+  .legacy .nav-links {
     display: none;
   }
   
-  .hero h1 {
+  .legacy .hero h1 {
     font-size: 2.5rem;
   }
   
-  .arabic-hero {
+  .legacy .arabic-hero {
     font-size: 2rem;
   }
   
-  .footer-column {
+  .legacy .footer-column {
     flex: 0 0 100%;
   }
   
-  header {
+  .legacy header {
     flex-direction: column;
     padding: 1rem;
     gap: 15px;
@@ -476,28 +476,28 @@ footer {
 }
 
 @media (max-width: 576px) {
-  .hero {
+  .legacy .hero {
     padding: 60px 15px;
   }
   
-  .hero h1 {
+  .legacy .hero h1 {
     font-size: 2rem;
   }
   
-  .arabic-hero {
+  .legacy .arabic-hero {
     font-size: 1.5rem;
   }
   
-  .courses-grid {
+  .legacy .courses-grid {
     grid-template-columns: 1fr;
   }
   
-  .tab-btn {
+  .legacy .tab-btn {
     padding: 10px 20px;
     font-size: 0.95rem;
   }
   
-  .footer-column ul li {
+  .legacy .footer-column ul li {
     justify-content: flex-start;
   }
 }

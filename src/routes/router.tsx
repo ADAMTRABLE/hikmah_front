@@ -1,18 +1,14 @@
 // import { createBrowserRouter, Navigate } from "react-router-dom";
 
-// import PublicLayout from '../layouts/PublicLayout';
-// import AdminLayout from "../layouts/AdminLayout";
+// // import AdminLayout from "../layouts/AdminLayout";
 
-// import PulicHome from '../pages/public/landing/Home';
-// import Dashboard from "../pages/admin/dashboard/Dashboard";
+// // import Dashboard from "../pages/admin/dashboard/Dashboard";
 // import User from "../pages/admin/users/User";
 
 // // New imports
 // import CoursesHome from '../pages/public/courses/Course/CourseHome';
-// import EventsPage from "../pages/public/Events/EventsPage";
-
-// import LibraryPage from "../pages/public/Library/LibraryPage";
-
+// 
+// 
 // import QuranArabicCourse from "../pages/public/courses/Course/QuranArabicCourse";
 
 // import Home from "../pages/public/landing/Home";
@@ -21,11 +17,11 @@
 // export const router = createBrowserRouter([
 //   {
 //     path: "/",
-//     element: <PublicLayout />,
+//     element: <Layout />,
 //     children: [
 //       {
 //         index: true,
-//         element: <PulicHome />,
+//         element: <Home />,
 //       },
 //       {
 //         path: "/courses",
@@ -94,12 +90,26 @@
 //   }
 // ]);
 
-import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom'
+import Home from '../portal/pages/Home'
+import About from '../portal/pages/About'
+import Programs from '../portal/pages/Programs'
+import Essentials from '../portal/pages/Essentials'
+import Lectures from '../portal/pages/Lectures'
+import Donate from '../portal/pages/Donate'
+import Instructor from '../portal/pages/Instructor'
+import Team from '../portal/pages/Team'
+import Events from '../portal/pages/Events'
+import Account from '../portal/pages/Account'
+import Recordings from '../portal/pages/Recordings'
+import Contact from '../portal/pages/Contact'
+import Faq from '../portal/pages/Faq'
+import Layout from '../portal/Layout'
+import LibraryTabs from '../portal/LibraryTabs'
+import Plans from '../portal/Plans'
 
-import PublicLayout from '../layouts/PublicLayout'
 import AdminLayout from '../layouts/AdminLayout'
 
-import PulicHome from '../pages/public/landing/Home'
 import Dashboard from '../pages/admin/dashboard/Dashboard'
 import User from '../pages/admin/users/User'
 import CoursesAdmin from '../pages/admin/courses/CoursesAdmin'
@@ -112,24 +122,34 @@ import EventsAdmin from '../pages/admin/events/EventsAdmin'
 import BookingDetail from '../pages/admin/events/BookingDetail'
 import SubscriptionSettings from '../pages/admin/settings/SubscriptionSettings'
 import CoursesHome from '../pages/public/courses/Course/CourseHome'
-import EventsPage from '../pages/public/Events/EventsPage'
-import LibraryPage from '../pages/public/Library/LibraryPage'
 import MyLearningPage from '../pages/public/MyLearning/MyLearningPage'
 import TakeAssessment from '../pages/public/Assessments/TakeAssessment'
 import AssessmentOverview from '../pages/public/Assessments/AssessmentOverview'
 import AssessmentReview from '../pages/public/Assessments/AssessmentReview'
 import QuranArabicCourse from '../pages/public/courses/Course/QuranArabicCourse'
-import Login from '../pages/auth/Login'
-import Register from '../pages/auth/Register'
-import Subscribe from '../pages/subscription/Subscribe'
 import PaymentCallback from '../pages/subscription/PaymentCallback'
 
 export const router = createBrowserRouter([
   {
     path: '/',
-    element: <PublicLayout />,
+    element: <Layout />,
     children: [
-      { index: true, element: <PulicHome /> },
+      { index: true, element: <Home /> },
+      { path: '/events', element: <Events /> },
+      { path: '/library', element: <LibraryTabs /> },
+      { path: '/subscribe', element: <Plans /> },
+      { path: '/about', element: <About /> },
+      { path: '/programs', element: <Programs /> },
+      { path: '/essentials', element: <Essentials /> },
+      { path: '/lectures', element: <Lectures /> },
+      { path: '/donate', element: <Donate /> },
+      { path: '/instructor', element: <Instructor /> },
+      { path: '/team', element: <Team /> },
+      { path: '/account', element: <Account /> },
+      { path: '/recordings', element: <Recordings /> },
+      { path: '/contact', element: <Contact /> },
+      { path: '/faq', element: <Faq /> },
+      { element: <div className="legacy"><Outlet /></div>, children: [
   {
   path: '/courses',
   children: [
@@ -137,23 +157,21 @@ export const router = createBrowserRouter([
     { path: ':id', element: <QuranArabicCourse /> },
   ],
 },
-      { path: '/events', element: <EventsPage /> },
-      { path: '/library', element: <LibraryPage /> },
       { path: '/my/learning', element: <MyLearningPage /> },
       { path: '/assessments/:id', element: <AssessmentOverview /> },
       { path: '/assessments/:id/take', element: <TakeAssessment /> },
       { path: '/assessments/attempts/:attemptId/review', element: <AssessmentReview /> },
-      { path: '/subscribe', element: <Subscribe /> },
       { path: '/payment/callback', element: <PaymentCallback /> },
+      ] },
     ],
   },
   {
     path: '/login',
-    element: <Login />,
+    element: <Navigate to='/account' replace />,
   },
   {
     path: '/register',
-    element: <Register />,
+    element: <Navigate to='/account?mode=signup' replace />,
   },
   {
     path: '/admin',

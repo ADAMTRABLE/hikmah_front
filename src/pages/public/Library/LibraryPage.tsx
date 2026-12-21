@@ -1,3 +1,4 @@
+import { useAuth } from '../../../context/AuthContext';
 import React, { useState, useRef, useEffect } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -91,6 +92,7 @@ type Subcategories = Record<string, string[]>;
 
 // --- Component ---
 const LibraryPage: React.FC = () => {
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   // State - typed
@@ -618,7 +620,8 @@ const LibraryPage: React.FC = () => {
             <p>Share your knowledge with the community by submitting resources for review. All submissions will be evaluated by our scholars before being added to the library.</p>
           </div>
 
-          <form className="submission-form" onSubmit={handleSubmit}>
+          {user?.is_subscribed ? (
+<form className="submission-form" onSubmit={handleSubmit}>
             <div className="form-group full-width">
               <h3 className="form-section-title">Resource Information</h3>
             </div>
@@ -768,44 +771,9 @@ const LibraryPage: React.FC = () => {
               <i className="fas fa-paper-plane" /> Submit for Review
             </button>
           </form>
+) : <p>Submissions need an active subscription. <a href="/account">Log in or subscribe</a>.</p>}
         </div>
       </section>
-
-      {/* Footer (kept as original) */}
-      <footer>
-        <div className="footer-content">
-          <div className="footer-column">
-            <h3>Hikmah Institute</h3>
-            <p>Premier online Islamic education platform providing authentic knowledge with qualified scholars.</p>
-            <p>"Seeking knowledge is obligatory upon every Muslim."</p>
-          </div>
-
-          <div className="footer-column">
-            <h3>Quick Links</h3>
-            <ul>
-              <li><a href="#"><i className="fas fa-arrow-right" /> About Us</a></li>
-              <li><a href="#"><i className="fas fa-arrow-right" /> Courses</a></li>
-              <li><a href="#"><i className="fas fa-arrow-right" /> Events</a></li>
-              <li><a href="#"><i className="fas fa-arrow-right" /> Library</a></li>
-              <li><a href="#"><i className="fas fa-arrow-right" /> Contact</a></li>
-            </ul>
-          </div>
-
-          <div className="footer-column">
-            <h3>Contact Us</h3>
-            <ul>
-              <li><a href="#"><i className="fas fa-envelope" /> library@Hikmah.edu</a></li>
-              <li><a href="#"><i className="fas fa-phone" /> +1 (234) 567-8902</a></li>
-              <li><a href="#"><i className="fas fa-map-marker-alt" /> 123 Knowledge Street, Islamic City</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="copyright">
-          <p>&copy; 2023 Hikmah Premier Institute. All rights reserved.</p>
-          <p>Designed with <i className="fas fa-heart" /> for the Ummah</p>
-        </div>
-      </footer>
     </div>
   );
 };

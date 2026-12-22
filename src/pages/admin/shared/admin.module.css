@@ -1,17 +1,17 @@
 :root {
-  --a-primary: #1a5e63;
-  --a-primary-dark: #12474d;
-  --a-primary-light: #5cb4b8;
-  --a-secondary: #d4af37;
-  --a-accent: #e67e22;
-  --a-text: #2c3e50;
-  --a-text-light: #6b7a80;
-  --a-border: #e5e9ea;
-  --a-bg: #f5f7f7;
+  --a-primary: var(--deep);
+  --a-primary-dark: var(--deep);
+  --a-primary-light: var(--teal);
+  --a-secondary: var(--gold);
+  --a-accent: var(--gold);
+  --a-text: var(--deep);
+  --a-text-light: var(--muted);
+  --a-border: var(--line);
+  --a-bg: var(--paper);
   --a-danger: #c0392b;
-  --a-success: #1e8e5a;
+  --a-success: var(--teal);
   --a-radius: 10px;
-  --a-shadow: 0 2px 10px rgba(18,71,77,0.06);
+  --a-shadow: 0 2px 10px color-mix(in srgb, var(--deep) 6%, transparent);
 }
 
 /* ── Page shell ─────────────────────────────────────────── */
@@ -55,7 +55,7 @@
   align-items: center;
   gap: 8px;
   padding: 10px 18px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
@@ -66,37 +66,37 @@
 
 .btnPrimary {
   background: var(--a-primary);
-  color: #fff;
+  color: var(--white);
 }
 .btnPrimary:hover { background: var(--a-primary-dark); }
 
 .btnSecondary {
-  background: #fff;
+  background: var(--white);
   color: var(--a-primary);
   border-color: var(--a-border);
 }
 .btnSecondary:hover { border-color: var(--a-primary); }
 
 .btnDanger {
-  background: #fff;
+  background: var(--white);
   color: var(--a-danger);
-  border-color: #f0d4d0;
+  border-color: var(--ivory);
 }
-.btnDanger:hover { background: #fdf1f0; }
+.btnDanger:hover { background: var(--paper); }
 
 .btnSuccess {
-  background: #fff;
+  background: var(--white);
   color: var(--a-success);
-  border-color: #cfe9dc;
+  border-color: var(--ivory);
 }
-.btnSuccess:hover { background: #f1faf5; }
+.btnSuccess:hover { background: var(--paper); }
 
 .btnIcon {
   width: 34px;
   height: 34px;
   padding: 0;
   justify-content: center;
-  background: #fff;
+  background: var(--white);
   border-color: var(--a-border);
   color: var(--a-text-light);
 }
@@ -117,9 +117,8 @@
   width: 100%;
   padding: 10px 14px 10px 36px;
   border: 1px solid var(--a-border);
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 0.9rem;
-  font-family: inherit;
   outline: none;
   transition: border-color 0.2s ease;
 }
@@ -139,10 +138,9 @@
 
 /* ── Card / table container ────────────────────────────── */
 .card {
-  background: #fff;
+  background: var(--white);
   border-radius: var(--a-radius);
   border: 1px solid var(--a-border);
-  box-shadow: var(--a-shadow);
   overflow: hidden;
 }
 
@@ -181,7 +179,7 @@
 }
 
 .table tbody tr:hover {
-  background: rgba(26,94,99,0.03);
+  background: color-mix(in srgb, var(--deep) 3%, transparent);
 }
 
 .rowActions {
@@ -205,15 +203,15 @@
   display: inline-flex;
   align-items: center;
   padding: 4px 12px;
-  border-radius: 20px;
+  border-radius: 10px;
   font-size: 0.76rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.badgePending { background: #fdf3e0; color: #a06c0a; }
-.badgeApproved, .badgeActive, .badgeSuccess { background: #e6f6ee; color: var(--a-success); }
-.badgeRejected, .badgeInactive, .badgeDanger { background: #fbeceb; color: var(--a-danger); }
+.badgePending { background: var(--paper); color: var(--gold); }
+.badgeApproved, .badgeActive, .badgeSuccess { background: var(--paper); color: var(--a-success); }
+.badgeRejected, .badgeInactive, .badgeDanger { background: var(--paper); color: var(--a-danger); }
 .badgeNeutral { background: var(--a-bg); color: var(--a-text-light); }
 
 /* ── Empty / loading / error states ────────────────────── */
@@ -236,7 +234,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(18,30,32,0.5);
+  background: color-mix(in srgb, var(--deep) 50%, transparent);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -246,11 +244,10 @@
 }
 
 .modal {
-  background: #fff;
+  background: var(--white);
   border-radius: var(--a-radius);
   width: 100%;
   max-width: 560px;
-  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
 }
 
 .modalHeader {
@@ -291,10 +288,10 @@
 }
 
 .formError {
-  background: #fbeceb;
+  background: var(--paper);
   color: var(--a-danger);
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 0.85rem;
   margin-bottom: 16px;
 }
@@ -333,12 +330,11 @@
 .field select {
   padding: 10px 12px;
   border: 1px solid var(--a-border);
-  border-radius: 8px;
-  font-family: inherit;
+  border-radius: 10px;
   font-size: 0.9rem;
   outline: none;
   transition: border-color 0.2s ease;
-  background: #fff;
+  background: var(--white);
   color: var(--a-text);
 }
 

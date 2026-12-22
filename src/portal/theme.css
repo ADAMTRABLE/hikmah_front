@@ -5,3 +5,26 @@
 .legacy .hero h1, .legacy .library-hero h1, .legacy .my-learning-hero h1, .legacy .course-hero h1 { color: var(--ivory); }
 .portal .navlinks a.active:not(.btn) { color: var(--teal); font-weight: 750; }
 .portal { font-family: Inter, system-ui, sans-serif; }
+/* One appearance for the older screens: same banner, type, cards, buttons and fields as the new pages */
+.portal .legacy, .portal .legacy :where(p, a, span, button, input, select, textarea, li, label) { font-family: var(--sans); }
+.portal .legacy :where(h1, h2, h3, h4) { font-family: var(--display); }
+.portal .legacy :is(.hero, .library-hero, .my-learning-hero, .course-header) { display: block; min-height: 0; margin: 0; padding: 68px max(24px, calc((100% - 1200px) / 2)) 64px; background: var(--deep); color: var(--ivory); text-align: left; border-radius: 0; }
+.portal .legacy :is(.hero, .library-hero, .my-learning-hero, .course-header) :where(h1, p, span, a) { color: var(--ivory); text-align: left; }
+.portal .legacy :is(.hero, .library-hero, .my-learning-hero, .course-header) h1 { font-size: clamp(35px, 5.2vw, 68px); line-height: 1.12; margin: 0 0 12px; }
+.portal .legacy :is(.course-card, .learning-card, .assessment-question-card, .assessment-review-card, .assessment-attempt-row, .callback-card, .submission-form, .resource-card) { background: var(--ivory); border: 1px solid var(--line); border-radius: 10px; box-shadow: none; }
+.portal .legacy :is(.enroll-btn, .my-learning-browse-btn, .learning-continue, .assessment-btn-primary, .callback-btn, .unlock-btn, .pdf-open-btn, .nav-btn, button[type="submit"]) { background: var(--teal); color: var(--white); border: 1px solid var(--teal); border-radius: 7px; font-weight: 700; }
+.portal .legacy :is(.assessment-btn-secondary, .callback-btn.secondary) { background: transparent; color: var(--teal); border: 1px solid var(--teal); border-radius: 7px; }
+.portal .legacy :is(input:not([type="radio"], [type="checkbox"]), select, textarea) { background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; }
+.portal .legacy :is(.hero, .library-hero, .my-learning-hero, .course-header) :where(div, p, h1) { margin-left: 0; margin-right: 0; max-width: 1000px; text-align: left; }
+.portal .legacy :is(.library-tabs, .categories) { padding-top: 40px; background: var(--paper); }
+.portal .legacy :is(.category-tabs button, .category-tab, .library-tabs button, .tab-btn) { border-radius: 7px; }
+.portal .legacy :is(.category-tabs, .library-tabs) > * { border-radius: 7px; }
+.portal .legacy :is(.categories, .course-home, .library-page) { background-image: none; }
+.portal .legacy h2 { font-size: clamp(24px, 3vw, 38px); }
+.portal .legacy .section-title::after { display: none; }
+.portal .librarytabs { margin-top: 32px; }
+.portal .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.portal .section .field { margin-bottom: 20px; }
+.portal .cardcover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 7px; }
+.portal .legacy .my-learning-hero { display: none; }
+.portal .wrap.librarytabs { display: flex; width: min(1200px, calc(100% - 48px)); margin: 32px auto 0; } .portal .librarytabs + .section { padding-top: 32px; }

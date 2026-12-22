@@ -1,21 +1,20 @@
 :root {
-  --ml-primary: #027173;
-  --ml-primary-dark: #015a5a;
-  --ml-primary-light: #039e9e;
-  --ml-secondary: #d4af37;
-  --ml-dark: #1e2a1f;
-  --ml-gray: #6c757d;
-  --ml-light-gray: #e9ecef;
+  --ml-primary: var(--deep);
+  --ml-primary-dark: var(--deep);
+  --ml-primary-light: var(--teal);
+  --ml-secondary: var(--gold);
+  --ml-dark: var(--ink);
+  --ml-gray: var(--muted);
+  --ml-light-gray: var(--line);
   --ml-border-radius: 8px;
 }
 
 .legacy .my-learning-page {
-  font-family: 'Poppins', sans-serif;
   color: var(--ml-dark);
 }
 
 .legacy .my-learning-hero {
-  background: linear-gradient(135deg, var(--ml-primary) 0%, var(--ml-primary-dark) 100%);
+  background: var(--deep);
   color: white;
   text-align: center;
   padding: 60px 20px 50px;
@@ -59,7 +58,6 @@
   padding: 80px 20px;
   background: white;
   border-radius: var(--ml-border-radius);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
 .legacy .my-learning-empty i {
@@ -115,7 +113,6 @@
   background: white;
   border-radius: var(--ml-border-radius);
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
   text-decoration: none;
   color: inherit;
   display: block;
@@ -124,13 +121,12 @@
 
 .legacy .learning-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
 }
 
 .legacy .learning-card-cover {
   position: relative;
   height: 150px;
-  background: linear-gradient(135deg, var(--ml-primary) 0%, var(--ml-primary-dark) 100%);
+  background: var(--deep);
 }
 
 .legacy .learning-card-cover img {
@@ -145,7 +141,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255,255,255,0.85);
+  color: color-mix(in srgb, var(--white) 85%, transparent);
   font-size: 2.4rem;
 }
 
@@ -156,7 +152,7 @@
   background: var(--ml-secondary);
   color: white;
   padding: 5px 12px;
-  border-radius: 20px;
+  border-radius: 10px;
   font-size: 0.75rem;
   font-weight: 600;
   display: flex;
@@ -190,7 +186,7 @@
 
 .legacy .learning-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--ml-primary-light), var(--ml-secondary));
+  background: var(--teal);
   border-radius: 10px;
   transition: width 0.4s ease;
 }

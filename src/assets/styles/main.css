@@ -1,16 +1,16 @@
 :root {
-    --primary: #027173;
-    --primary-dark: #015a5a;
-    --primary-light: #039e9e;
+    --primary: var(--deep);
+    --primary-dark: var(--deep);
+    --primary-light: var(--teal);
     --primary-bg: #acb8b838;
-    --secondary: #d4af37;
+    --secondary: var(--gold);
     --accent: #ff7b54;
-    --text: #333;
-    --text-light: #777;
-    --icons-links: #03c2fc;
-    --light: #fff;
-    --light-bg: #f8f5f0;
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --text: var(--ink);
+    --text-light: var(--muted);
+    --icons-links: var(--teal);
+    --light: var(--white);
+    --light-bg: var(--paper);
+    --shadow: 0 4px 12px color-mix(in srgb, var(--ink) 10%, transparent);
     --header-h: 76px;
 }
 
@@ -39,14 +39,13 @@ a {
     align-items: center;
     width: 100%;
     gap: 1.5em;
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    background: var(--deep);
     color: var(--light);
     position: sticky;
     top: 0;
     z-index: 100;
     padding: 0.6em 2em;
     min-height: 76px;
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
 }
 
 /* ============ Admin header left group ============ */
@@ -84,9 +83,8 @@ a {
     display: block;
     object-fit: contain;
     border-radius: 50%;
-    background: rgba(1, 42, 43, 0.35);
+    background: color-mix(in srgb, var(--deep) 35%, transparent);
     padding: 6px;
-    box-shadow: var(--shadow);
 }
 
 .logo-text {
@@ -119,7 +117,7 @@ a {
     display: flex;
     align-items: center;
     gap: 0.4em;
-    background: rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--white) 8%, transparent);
     padding: 0.35em;
     border-radius: 999px;
 }
@@ -169,7 +167,7 @@ a {
 }
 
 .nav-item:hover {
-    background: rgba(255, 255, 255, 0.14);
+    background: color-mix(in srgb, var(--white) 14%, transparent);
 }
 
 .nav-item.active {
@@ -188,7 +186,7 @@ a {
 /* ============ Mobile menu toggle ============ */
 .menu-toggle {
     display: none;
-    background: rgba(255, 255, 255, 0.12);
+    background: color-mix(in srgb, var(--white) 12%, transparent);
     border: none;
     color: var(--light);
     font-size: 1.3rem;
@@ -202,7 +200,7 @@ a {
 }
 
 .menu-toggle:hover {
-    background: rgba(255, 255, 255, 0.22);
+    background: color-mix(in srgb, var(--white) 22%, transparent);
 }
 
 /* ============ Responsive breakpoints ============ */
@@ -269,7 +267,7 @@ a {
         justify-content: flex-start;
         width: 100%;
         border-radius: 10px;
-        background: rgba(255, 255, 255, 0.06);
+        background: color-mix(in srgb, var(--white) 6%, transparent);
     }
 
     .nav-item.active {
@@ -324,7 +322,7 @@ a {
     top: 220%;
     display: flex;
     flex-wrap: wrap;
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    background: var(--ivory);
     width: 50vw;
     align-items: center;
 

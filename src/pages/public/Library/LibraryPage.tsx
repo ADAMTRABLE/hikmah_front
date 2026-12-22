@@ -3,7 +3,6 @@ import React, { useState, useRef, useEffect } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../../services/api';
-import './LibraryPage.css';
 
 // --- Types ---
 type Category =
@@ -100,7 +99,6 @@ const LibraryPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<Category>('Quran');
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>('All');
   const [selectedSurah, setSelectedSurah] = useState<SurahName>('Al-Fatihah');
-  const [surahSearch, setSurahSearch] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   // File upload/form state
@@ -143,14 +141,6 @@ const LibraryPage: React.FC = () => {
     Spirituality: ['All', 'Topics', 'Deep Dives', 'Special Editions'],
     Family: ['All', 'Topics', 'Deep Dives', 'Special Editions']
   };
-
-  // Arabic quotes
-  const arabicQuotes = [
-    'قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ',
-    'يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ',
-    'طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ'
-  ];
-  const [arabicQuoteIndex] = useState<number>(0);
 
   // Resources fetched from the backend library API
   const [resources, setResources] = useState<Resource[]>([]);
@@ -227,8 +217,8 @@ const LibraryPage: React.FC = () => {
   const renderResourceActions = (res: Resource) => {
     if (res.isLocked) {
       return (
-        <div className="resource-actions">
-          <button className="action-btn locked-action" onClick={() => navigate('/subscribe')}>
+        <div className="module-portal-actions">
+          <button className="btn secondary" onClick={() => navigate('/subscribe')}>
             <i className="fas fa-lock" /> Subscribe to unlock
           </button>
         </div>
@@ -236,8 +226,8 @@ const LibraryPage: React.FC = () => {
     }
 
     return (
-      <div className="resource-actions">
-        <a href={res.url ?? '#'} target="_blank" rel="noopener noreferrer" className="action-btn">
+      <div className="module-portal-actions">
+        <a href={res.url ?? '#'} target="_blank" rel="noopener noreferrer" className="btn secondary">
           <i className={
             res.type === 'video' ? 'fas fa-play' :
             res.type === 'audio' ? 'fas fa-play' :
@@ -246,7 +236,7 @@ const LibraryPage: React.FC = () => {
           {res.type === 'video' ? 'Watch' : res.type === 'audio' ? 'Listen' : res.type === 'pdf' ? 'Preview' : 'Read'}
         </a>
 
-        <a href={res.type === 'pdf' ? (res.url ?? '#') : '#'} download={res.type === 'pdf'} className="action-btn">
+        <a href={res.type === 'pdf' ? (res.url ?? '#') : '#'} download={res.type === 'pdf'} className="btn secondary">
           <i className="fas fa-download" /> Download
         </a>
       </div>
@@ -269,29 +259,6 @@ const LibraryPage: React.FC = () => {
 
     return matchesCategory && matchesType && matchesSearch;
   });
-
-  // Group the currently filtered resources by type, in a sensible display order,
-  // so the page reads as organized shelves (Videos, Audio, Articles, PDFs, Books)
-  // rather than one mixed grid.
-  const TYPE_ORDER: { type: ResourceType; label: string; icon: string }[] = [
-    { type: 'video', label: 'Videos', icon: 'fa-circle-play' },
-    { type: 'audio', label: 'Audio', icon: 'fa-headphones' },
-    { type: 'article', label: 'Articles', icon: 'fa-file-lines' },
-    { type: 'pdf', label: 'PDFs & Notes', icon: 'fa-file-pdf' },
-    { type: 'book', label: 'Books', icon: 'fa-book' },
-    { type: 'presentation', label: 'Presentations', icon: 'fa-display' },
-  ];
-
-  const groupedResources = TYPE_ORDER.map((group) => ({
-    ...group,
-    items: filteredResources.filter((r) => r.type === group.type),
-  })).filter((group) => group.items.length > 0);
-
-  const filteredSurahs = ALL_SURAHS.filter(
-    (s) => surahSearch.trim() === '' ||
-      s.name.toLowerCase().includes(surahSearch.trim().toLowerCase()) ||
-      String(s.number).includes(surahSearch.trim())
-  );
 
   // Surahs that currently have at least one resource, so the sidebar can flag them
   const surahsWithContent = new Set(
@@ -381,258 +348,41 @@ const LibraryPage: React.FC = () => {
     }
   };
 
-  const getResourceTypeClass = (type: ResourceType) => {
-    switch (type) {
-      case 'video':
-        return 'video';
-      case 'pdf':
-        return 'pdf';
-      case 'audio':
-        return 'audio';
-      case 'article':
-        return 'article';
-      default:
-        return '';
-    }
-  };
-
   // --- JSX ---
+  const chips = <T extends string>(items: readonly (readonly [T, string])[], value: T, pick: (v: T) => void) =>
+    <div className="chips">{items.map(([v, label]) => <button key={v} type="button" className="chip" aria-pressed={value === v} onClick={() => pick(v)}>{label}</button>)}</div>;
+
   return (
-    <div className="library-page">
-      {/* Hero Section */}
-      <section className="library-hero">
-        <h1>Hikmah Islamic Knowledge Repository</h1>
-        <p>Access a vast collection of authentic Islamic resources including articles, lectures, books, and multimedia content.</p>
-        <div className="arabic-hero">{arabicQuotes[arabicQuoteIndex]}</div>
-        <p>"Say: Are those who know equal to those who do not know?" - Quran 39:9</p>
-      </section>
-
-      {/* Category Tabs */}
-      <div className="library-tabs">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            className={`library-tab ${selectedCategory === cat ? 'active' : ''}`}
-            onClick={() => handleCategoryClick(cat)}
-          >
-            {cat}
-          </button>
-        ))}
+    <section className="section"><div className="wrap">
+      {chips(categories.map(c => [c, c] as const), selectedCategory, handleCategoryClick)}
+      <div className="field"><label htmlFor="resource-search">Search resources</label><input id="resource-search" value={searchQuery} onChange={handleSearchChange} /></div>
+      {chips([['all', 'All Resources'], ['video', 'Videos'], ['pdf', 'PDFs'], ['audio', 'Audios'], ['article', 'Articles']] as const, activeFilter as string, handleFilterClick)}
+      {selectedCategory === 'Quran'
+        ? <div className="field"><label htmlFor="surah">Surah</label><select id="surah" value={selectedSurah} onChange={e => setSelectedSurah(e.target.value)}>
+            {ALL_SURAHS.map(x => <option key={x.number} value={x.name}>{x.number}. {x.name}{surahsWithContent.has(x.name) ? ' • has resources' : ''}</option>)}</select></div>
+        : chips((subcategories[selectedCategory] || []).map(x => [x, x] as const), selectedSubcategory, setSelectedSubcategory)}
+      {(isLoading || error || !filteredResources.length) && <div className="empty-state">{isLoading ? 'Loading…' : error || 'No resources found.'}</div>}
+      <div className="series-grid">
+        {!isLoading && !error && filteredResources.map(res => <article className="article-card" key={res.id}>
+          <div className="eyebrow">{res.type}</div><h3>{res.title}</h3>
+          <p className="article-byline">{[res.author, res.meta.duration, res.meta.pages].filter(Boolean).join(' · ')}</p>
+          <p>{res.description}</p>{renderResourceActions(res)}
+        </article>)}
       </div>
-
-      {/* Library Container */}
-      <section className="library-container">
-        {/* Search & Filters */}
-        <div className="search-section">
-          <h2>Search Our Library</h2>
-          <div className="search-bar">
-            <input
-              type="text"
-              placeholder="Search for resources, topics, authors..."
-              value={searchQuery}
-              onChange={handleSearchChange}
-            />
-            <button className="search-btn"><i className="fas fa-search" /></button>
-          </div>
-
-          <div className="filter-options">
-            <button className={`filter-btn ${activeFilter === 'all' ? 'active' : ''}`} onClick={() => handleFilterClick('all')}>All Resources</button>
-            <button className={`filter-btn ${activeFilter === 'video' ? 'active' : ''}`} onClick={() => handleFilterClick('video')}>Videos</button>
-            <button className={`filter-btn ${activeFilter === 'pdf' ? 'active' : ''}`} onClick={() => handleFilterClick('pdf')}>PDFs</button>
-            <button className={`filter-btn ${activeFilter === 'audio' ? 'active' : ''}`} onClick={() => handleFilterClick('audio')}>Audios</button>
-            <button className={`filter-btn ${activeFilter === 'article' ? 'active' : ''}`} onClick={() => handleFilterClick('article')}>Articles</button>
-          </div>
-        </div>
-
-        {/* Loading / Error states */}
-        {isLoading && (
-          <div style={{ textAlign: 'center', padding: '3rem', color: '#027173' }}>
-            <i className="fas fa-spinner fa-spin" style={{ fontSize: '2rem' }} />
-            <p style={{ marginTop: '1rem' }}>Loading library resources...</p>
-          </div>
-        )}
-
-        {!isLoading && error && (
-          <div style={{ textAlign: 'center', padding: '2rem', color: '#dc2626' }}>
-            <i className="fas fa-exclamation-circle" style={{ fontSize: '2rem' }} />
-            <p style={{ marginTop: '1rem' }}>{error}</p>
-          </div>
-        )}
-
-        {/* Subcategory/Surah selection */}
-        {!isLoading && !error && (
-        selectedCategory === 'Quran' ? (
-          <div className="quran-layout">
-            <aside className="surah-list">
-              <h3>Browse by Surah</h3>
-              <div className="surah-search">
-                <i className="fas fa-search" />
-                <input
-                  type="text"
-                  placeholder="Search surah name or number..."
-                  value={surahSearch}
-                  onChange={(e) => setSurahSearch(e.target.value)}
-                />
-              </div>
-              <div className="surah-scroll">
-                {filteredSurahs.map((surah) => (
-                  <button
-                    key={surah.number}
-                    className={`surah-item ${selectedSurah === surah.name ? 'active' : ''} ${surahsWithContent.has(surah.name) ? 'has-content' : ''}`}
-                    onClick={() => setSelectedSurah(surah.name)}
-                  >
-                    <span className="surah-number">{surah.number}</span>
-                    <span className="surah-name">{surah.name}</span>
-                    {surahsWithContent.has(surah.name) && <span className="surah-dot" title="Has resources" />}
-                  </button>
-                ))}
-                {filteredSurahs.length === 0 && <p className="no-resources">No surah matches your search.</p>}
-              </div>
-            </aside>
-
-            <section className="resource-display">
-              <div className="resource-display-header">
-                <h3>{selectedSurah}</h3>
-                <span className="resource-count">{filteredResources.length} resource{filteredResources.length !== 1 ? 's' : ''}</span>
-              </div>
-
-              {groupedResources.map((group) => (
-                <div className="resource-shelf" key={group.type}>
-                  <h4 className="shelf-title"><i className={`fas ${group.icon}`} /> {group.label}</h4>
-                  <div className="resource-grid">
-                    {group.items.map((res) => (
-                      <div key={res.id} className="resource-card">
-                        <div className={`resource-header ${getResourceTypeClass(res.type)}`}>
-                          <div className="resource-icon"><i className={`fas fa-${res.icon}`} /></div>
-                          <div className="resource-category">
-                            {res.type.charAt(0).toUpperCase() + res.type.slice(1)}
-                            {res.isLocked && <i className="fas fa-lock lock-badge" title="Subscribe to unlock" />}
-                          </div>
-                        </div>
-
-                        <div className="resource-body">
-                          <h3>{res.title}</h3>
-                          <div className="resource-author">
-                            <div className="author-avatar">{res.authorInitials}</div>
-                            <span>{res.author}</span>
-                          </div>
-
-                          <p className="resource-description">{res.description}</p>
-
-                          <div className="resource-meta">
-                            {(res.type === 'video' || res.type === 'audio') ? (
-                              <>
-                                <span><i className="fas fa-clock" /> {res.meta.duration}</span>
-                                <span>
-                                  <i className={res.type === 'video' ? 'fas fa-eye' : 'fas fa-headphones'} />{res.type === 'video' ? ` ${res.meta.views}` : ` ${res.meta.listens}`}
-                                </span>
-                              </>
-                            ) : (
-                              <>
-                                <span><i className="fas fa-file" /> {res.meta.pages}</span>
-                                <span><i className="fas fa-download" /> {res.meta.downloads}</span>
-                              </>
-                            )}
-                          </div>
-
-                          {renderResourceActions(res)}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-
-              {groupedResources.length === 0 && <p className="no-resources">No resources for {selectedSurah} yet — check back soon, or explore another surah.</p>}
-            </section>
-          </div>
-        ) : (
-          <div>
-            <div className="subcategory-tabs">
-              <h3>Filter by Type</h3>
-              {(subcategories[selectedCategory] || []).map((sub: string) => (
-                <button
-                  key={sub}
-                  className={`subcategory-tab ${selectedSubcategory === sub ? 'active' : ''}`}
-                  onClick={() => setSelectedSubcategory(sub)}
-                >
-                  {sub}
-                </button>
-              ))}
-            </div>
-
-            {groupedResources.map((group) => (
-              <div className="resource-shelf" key={group.type}>
-                <h4 className="shelf-title"><i className={`fas ${group.icon}`} /> {group.label}</h4>
-                <div className="resource-grid">
-                  {group.items.map((res) => (
-                    <div key={res.id} className="resource-card">
-                      <div className={`resource-header ${getResourceTypeClass(res.type)}`}>
-                        <div className="resource-icon"><i className={`fas fa-${res.icon}`} /></div>
-                        <div className="resource-category">
-                          {res.type.charAt(0).toUpperCase() + res.type.slice(1)}
-                          {res.isLocked && <i className="fas fa-lock lock-badge" title="Subscribe to unlock" />}
-                        </div>
-                      </div>
-
-                      <div className="resource-body">
-                        <h3>{res.title}</h3>
-                        <div className="resource-author">
-                          <div className="author-avatar">{res.authorInitials}</div>
-                          <span>{res.author}</span>
-                        </div>
-
-                        <p className="resource-description">{res.description}</p>
-
-                        <div className="resource-meta">
-                          {(res.type === 'video' || res.type === 'audio') ? (
-                            <>
-                              <span><i className="fas fa-clock" /> {res.meta.duration}</span>
-                              <span>
-                                <i className={res.type === 'video' ? 'fas fa-eye' : 'fas fa-headphones'} />{res.type === 'video' ? ` ${res.meta.views}` : ` ${res.meta.listens}`}
-                              </span>
-                            </>
-                          ) : (
-                            <>
-                              <span><i className="fas fa-file" /> {res.meta.pages}</span>
-                              <span><i className="fas fa-download" /> {res.meta.downloads}</span>
-                            </>
-                          )}
-                        </div>
-
-                        {renderResourceActions(res)}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-
-            {groupedResources.length === 0 && <p className="no-resources">No resources found.</p>}
-          </div>
-        )
-        )}
-
-        {/* Submission Section */}
-        <div className="submission-section">
-          <div className="section-header">
-            <h2>Contribute to Our Library</h2>
-            <p>Share your knowledge with the community by submitting resources for review. All submissions will be evaluated by our scholars before being added to the library.</p>
-          </div>
-
-          {user?.is_subscribed ? (
-<form className="submission-form" onSubmit={handleSubmit}>
-            <div className="form-group full-width">
+      <h2>Contribute to Our Library</h2>
+      {user?.is_subscribed ? (
+<form className="form" onSubmit={handleSubmit}>
+            <div className="field">
               <h3 className="form-section-title">Resource Information</h3>
             </div>
 
-            <div className="form-group">
+            <div className="field">
               <label htmlFor="resourceTitle">Resource Title <span>*</span></label>
               <input
                 type="text"
                 id="resourceTitle"
                 name="resourceTitle"
-                className="form-control"
+               
                 placeholder="Enter resource title"
                 value={formData.resourceTitle}
                 onChange={handleInputChange}
@@ -640,13 +390,13 @@ const LibraryPage: React.FC = () => {
               />
             </div>
 
-            <div className="form-group">
+            <div className="field">
               <label htmlFor="resourceAuthor">Your Name <span>*</span></label>
               <input
                 type="text"
                 id="resourceAuthor"
                 name="resourceAuthor"
-                className="form-control"
+               
                 placeholder="Enter your name"
                 value={formData.resourceAuthor}
                 onChange={handleInputChange}
@@ -654,12 +404,12 @@ const LibraryPage: React.FC = () => {
               />
             </div>
 
-            <div className="form-group">
+            <div className="field">
               <label htmlFor="resourceType">Resource Type <span>*</span></label>
               <select
                 id="resourceType"
                 name="resourceType"
-                className="form-control"
+               
                 value={formData.resourceType}
                 onChange={handleInputChange}
                 required
@@ -671,12 +421,12 @@ const LibraryPage: React.FC = () => {
               </select>
             </div>
 
-            <div className="form-group">
+            <div className="field">
               <label htmlFor="resourceCategory">Category <span>*</span></label>
               <select
                 id="resourceCategory"
                 name="resourceCategory"
-                className="form-control"
+               
                 value={formData.resourceCategory}
                 onChange={handleInputChange}
                 required
@@ -688,12 +438,12 @@ const LibraryPage: React.FC = () => {
               </select>
             </div>
 
-            <div className="form-group full-width">
+            <div className="field">
               <label htmlFor="resourceDescription">Description <span>*</span></label>
               <textarea
                 id="resourceDescription"
                 name="resourceDescription"
-                className="form-control"
+               
                 placeholder="Describe your resource in detail..."
                 value={formData.resourceDescription}
                 onChange={handleInputChange}
@@ -701,12 +451,12 @@ const LibraryPage: React.FC = () => {
               />
             </div>
 
-            <div className="form-group full-width">
+            <div className="field">
               <label htmlFor="resource-file">Upload Resource <span>*</span></label>
               <div className="file-upload" id="upload-area" onClick={handleFileUploadClick}>
                 {fileUploaded ? (
                   <>
-                    <i className="fas fa-check-circle" style={{ color: '#27ae60' }} />
+                    <i className="fas fa-check-circle" style={{ color: 'var(--teal)' }} />
                     <h3>{fileName}</h3>
                     <p>Ready for submission</p>
                   </>
@@ -728,13 +478,13 @@ const LibraryPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="form-group">
+            <div className="field">
               <label htmlFor="contactEmail">Your Email <span>*</span></label>
               <input
                 type="email"
                 id="contactEmail"
                 name="contactEmail"
-                className="form-control"
+               
                 placeholder="Enter your email"
                 value={formData.contactEmail}
                 onChange={handleInputChange}
@@ -742,39 +492,37 @@ const LibraryPage: React.FC = () => {
               />
             </div>
 
-            <div className="form-group">
+            <div className="field">
               <label htmlFor="contactPhone">Phone Number</label>
               <input
                 type="tel"
                 id="contactPhone"
                 name="contactPhone"
-                className="form-control"
+               
                 placeholder="Enter your phone number"
                 value={formData.contactPhone}
                 onChange={handleInputChange}
               />
             </div>
 
-            <div className="form-group full-width">
+            <div className="field">
               <label htmlFor="additionalNotes">Additional Notes</label>
               <textarea
                 id="additionalNotes"
                 name="additionalNotes"
-                className="form-control"
+               
                 placeholder="Any additional information about your submission..."
                 value={formData.additionalNotes}
                 onChange={handleInputChange}
               />
             </div>
 
-            <button type="submit" className="submit-btn">
+            <button type="submit" className="btn">
               <i className="fas fa-paper-plane" /> Submit for Review
             </button>
           </form>
-) : <p>Submissions need an active subscription. <a href="/account">Log in or subscribe</a>.</p>}
-        </div>
-      </section>
-    </div>
+      ) : <p>Submissions need an active subscription. <a href="/account">Log in or subscribe</a>.</p>}
+    </div></section>
   );
 };
 

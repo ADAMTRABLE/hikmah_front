@@ -9,28 +9,26 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  background: #fff;
+  background: var(--white);
   border: 1px solid var(--a-border);
   border-radius: var(--a-radius);
   padding: 20px;
   text-decoration: none;
-  box-shadow: var(--a-shadow);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .statCard:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(18,71,77,0.12);
 }
 
 .statCardHighlight {
-  border-color: #f3d9b1;
+  border-color: var(--gold);
 }
 
 .statIcon {
   width: 52px;
   height: 52px;
-  border-radius: 12px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -52,11 +50,10 @@
 }
 
 .quickLinksCard {
-  background: #fff;
+  background: var(--white);
   border: 1px solid var(--a-border);
   border-radius: var(--a-radius);
   padding: 24px;
-  box-shadow: var(--a-shadow);
 }
 
 .quickLinksCard h3 {
@@ -77,7 +74,7 @@
   gap: 10px;
   padding: 12px 16px;
   border: 1px solid var(--a-border);
-  border-radius: 8px;
+  border-radius: 10px;
   color: var(--a-primary);
   text-decoration: none;
   font-weight: 600;

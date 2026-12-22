@@ -226,7 +226,7 @@ const Home = () => {
         </div>
         <div className={styles.heroWave}>
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 40L60 50C120 60 240 80 360 75C480 70 600 40 720 35C840 30 960 50 1080 60C1200 70 1320 60 1380 55L1440 50V120H0V40Z" fill="#f8f9fa"/>
+            <path d="M0 40L60 50C120 60 240 80 360 75C480 70 600 40 720 35C840 30 960 50 1080 60C1200 70 1320 60 1380 55L1440 50V120H0V40Z" fill="var(--paper)"/>
           </svg>
         </div>
       </section>

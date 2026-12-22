@@ -1,19 +1,19 @@
 :root {
-  --primary: #027173;
-  --primary-light: #039e9e;
-  --primary-soft: #e6f3f3;
-  --secondary: #d4af37;
-  --dark: #1e2a1f;
-  --text: #333333;
-  --text-light: #5a5a5a;
-  --gray: #6c757d;
-  --light-gray: #e9ecef;
-  --white: #ffffff;
-  --bg: #f8f9fa;
+  --primary: var(--deep);
+  --primary-light: var(--teal);
+  --primary-soft: var(--ivory);
+  --secondary: var(--gold);
+  --dark: var(--ink);
+  --text: var(--ink);
+  --text-light: var(--muted);
+  --gray: var(--muted);
+  --light-gray: var(--line);
+  --white: var(--white);
+  --bg: var(--paper);
   --sidebar-width: 340px;
   --border-radius: 10px;
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-sm: 0 1px 3px color-mix(in srgb, var(--ink) 6%, transparent);
+  --shadow-md: 0 4px 12px color-mix(in srgb, var(--ink) 8%, transparent);
   --transition: 0.2s ease;
 }
 
@@ -24,7 +24,6 @@
 }
 
 .legacy {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: var(--text);
   background: var(--bg);
 }
@@ -39,12 +38,11 @@
 
 /* ── Course Header (top bar) ───────────────────────────── */
 .legacy .course-header {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+  background: var(--deep);
   color: white;
   padding: 0.75rem 1.5rem;
   flex-shrink: 0;
   z-index: 100;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
 
 /* ── Header content layout ─────────────────────────────── */
@@ -95,7 +93,7 @@
 }
 
 .legacy .back-link {
-  color: rgba(255,255,255,0.7);
+  color: color-mix(in srgb, var(--white) 70%, transparent);
   text-decoration: none;
   font-size: 0.8rem;
   transition: color 0.2s;
@@ -137,10 +135,10 @@
   align-items: unsafe;
   gap: 4px;
   font-size: 0.75rem;
-  color: rgba(255,255,255,0.85);
-  background: rgba(255,255,255,0.12);
+  color: color-mix(in srgb, var(--white) 85%, transparent);
+  background: color-mix(in srgb, var(--white) 12%, transparent);
   padding: 3px 10px;
-  border-radius: 20px;
+  border-radius: 10px;
   white-space: nowrap;
 }
 
@@ -154,7 +152,7 @@
 .legacy .course-progress-bar .progress-track {
   width: 150px;
   height: 5px;
-  background: rgba(255,255,255,0.25);
+  background: color-mix(in srgb, var(--white) 25%, transparent);
   border-radius: 3px;
   overflow: hidden;
 }
@@ -167,7 +165,7 @@
 }
 
 .legacy .course-progress-bar span {
-  color: rgba(255,255,255,0.85);
+  color: color-mix(in srgb, var(--white) 85%, transparent);
   font-size: 0.75rem;
   white-space: nowrap;
 }
@@ -230,13 +228,13 @@
 }
 
 .legacy .syllabus-list::-webkit-scrollbar-thumb {
-  background: #d1d5db;
+  background: var(--line);
   border-radius: 2px;
 }
 
 /* Module */
 .legacy .module {
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--paper);
 }
 
 .legacy .module-title {
@@ -247,14 +245,14 @@
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--dark);
-  background: #fafafa;
+  background: var(--paper);
   cursor: pointer;
   user-select: none;
   transition: background 0.15s;
 }
 
 .legacy .module-title:hover {
-  background: #f0f0f0;
+  background: var(--paper);
 }
 
 .legacy .module-title.active-module {
@@ -298,8 +296,8 @@
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text);
-  background: #fdfdfd;
-  border-top: 1px solid #f5f5f5;
+  background: var(--white);
+  border-top: 1px solid var(--paper);
 }
 
 .legacy .subtopic-title.active-subtopic {
@@ -337,7 +335,7 @@
 }
 
 .legacy .lesson-item:hover {
-  background: #f4f7f4;
+  background: var(--paper);
 }
 
 .legacy .lesson-item.active {
@@ -382,7 +380,7 @@
 
 .legacy .no-lessons {
   padding: 0.5rem 1.25rem 0.5rem 2.75rem;
-  color: #aaa;
+  color: var(--muted);
   font-size: 0.8rem;
 }
 
@@ -409,10 +407,9 @@
 .legacy .video-player {
   position: relative;
   padding-top: 56.25%;
-  background: #000;
+  background: var(--ink);
   border-radius: var(--border-radius);
   overflow: hidden;
-  box-shadow: var(--shadow-md);
 }
 
 .legacy .video-player iframe {
@@ -493,7 +490,6 @@
   background: var(--white);
   border-radius: var(--border-radius);
   padding: 1.25rem;
-  box-shadow: var(--shadow-sm);
   border: 1px solid var(--light-gray);
 }
 
@@ -534,7 +530,7 @@
   gap: 0.4rem;
   padding: 0.5rem 1rem;
   border: 2px solid var(--primary);
-  border-radius: 8px;
+  border-radius: 10px;
   background: transparent;
   color: var(--primary);
   font-size: 0.82rem;
@@ -551,9 +547,9 @@
 }
 
 .legacy .mark-complete-btn.already-done {
-  background: #dcfce7;
-  border-color: #16a34a;
-  color: #16a34a;
+  background: var(--ivory);
+  border-color: var(--teal);
+  color: var(--teal);
 }
 
 .legacy .lesson-meta {
@@ -570,7 +566,7 @@
   background: var(--primary-soft);
   color: var(--primary);
   padding: 2px 10px;
-  border-radius: 20px;
+  border-radius: 10px;
   text-transform: capitalize;
   font-weight: 600;
   font-size: 0.78rem;
@@ -721,7 +717,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--primary-soft);
   color: var(--primary);
   text-decoration: none;

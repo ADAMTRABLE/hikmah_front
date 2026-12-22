@@ -37,7 +37,7 @@
   position: absolute;
   cursor: pointer;
   inset: 0;
-  background: #cfd8d8;
+  background: var(--line);
   border-radius: 999px;
   transition: background 0.2s ease;
 }
@@ -52,7 +52,6 @@
   background: white;
   border-radius: 50%;
   transition: transform 0.2s ease;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
 }
 
 .switch input:checked + .slider {
@@ -79,13 +78,13 @@
 }
 
 .statusOn {
-  background: #e6f4ea;
+  background: var(--ivory);
   color: var(--a-success);
 }
 
 .statusOff {
-  background: #fdf3e0;
-  color: #a06c0a;
+  background: var(--paper);
+  color: var(--gold);
 }
 
 .hintCard {

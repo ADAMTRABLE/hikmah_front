@@ -1,3 +1,4 @@
+import LegacyShell from '../portal/LegacyShell'
 // import { createBrowserRouter, Navigate } from "react-router-dom";
 
 // // import AdminLayout from "../layouts/AdminLayout";
@@ -90,7 +91,7 @@
 //   }
 // ]);
 
-import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom'
+import { createBrowserRouter, Navigate } from 'react-router-dom'
 import Home from '../portal/pages/Home'
 import About from '../portal/pages/About'
 import Programs from '../portal/pages/Programs'
@@ -149,7 +150,7 @@ export const router = createBrowserRouter([
       { path: '/recordings', element: <Recordings /> },
       { path: '/contact', element: <Contact /> },
       { path: '/faq', element: <Faq /> },
-      { element: <div className="legacy"><Outlet /></div>, children: [
+      { element: <LegacyShell />, children: [
   {
   path: '/courses',
   children: [

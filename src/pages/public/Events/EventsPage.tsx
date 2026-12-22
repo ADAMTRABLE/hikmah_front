@@ -197,7 +197,7 @@ const EventsPage = () => {
         
         {/* Loading / Error states */}
         {isLoading && (
-          <div style={{ textAlign: 'center', padding: '3rem', color: '#027173' }}>
+          <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--deep)' }}>
             <i className="fas fa-spinner fa-spin" style={{ fontSize: '2rem' }} />
             <p style={{ marginTop: '1rem' }}>Loading events...</p>
           </div>

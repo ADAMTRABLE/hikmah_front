@@ -29,8 +29,8 @@
   text-align: center;
   padding: 3.5rem 2rem;
   background: var(--light-bg);
-  border-radius: 16px;
-  border: 1.5px dashed rgba(2, 113, 115, 0.25);
+  border-radius: 10px;
+  border: 1.5px dashed color-mix(in srgb, var(--deep) 25%, transparent);
 }
 
 .locked-panel .locked-icon {
@@ -40,11 +40,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  background: var(--ivory);
   color: var(--light);
   font-size: 1.6rem;
   margin-bottom: 1.25rem;
-  box-shadow: var(--shadow);
 }
 
 .locked-panel h3 {
@@ -64,13 +63,12 @@
 .locked-panel .unlock-btn {
   padding: 0.8rem 1.7rem;
   border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border-radius: 10px;
+  background: var(--ivory);
   color: var(--light);
   font-weight: 600;
   font-size: 0.92rem;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(2, 113, 115, 0.25);
   transition: transform 0.15s ease;
 }
 
@@ -86,7 +84,7 @@
 .locked-card .locked-card-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.55);
+  background: color-mix(in srgb, var(--white) 55%, transparent);
   backdrop-filter: blur(1.5px);
   display: flex;
   align-items: center;
@@ -105,5 +103,4 @@
   font-size: 0.8rem;
   padding: 0.5em 0.9em;
   border-radius: 999px;
-  box-shadow: var(--shadow);
 }

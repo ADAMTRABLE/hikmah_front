@@ -293,9 +293,9 @@ const QuranArabicCourse = () => {
                                 <i
                                   className={`fas ${subtopicCompleted ? 'fa-check-circle' : 'fa-circle'} subtopic-dot`}
                                   style={{
-                                    color: subtopicCompleted ? '#16a34a'
+                                    color: subtopicCompleted ? 'var(--teal)'
                                       : isActiveSubTopic ? 'var(--primary)'
-                                      : '#d1d5db'
+                                      : 'var(--line)'
                                   }}
                                 ></i>
                                 <span>{subtopic.title}</span>
@@ -314,7 +314,7 @@ const QuranArabicCourse = () => {
                                   >
                                     <div className="lesson-play-icon">
                                       {isCompleted ? (
-                                        <i className="fas fa-check-circle" style={{ color: '#16a34a' }}></i>
+                                        <i className="fas fa-check-circle" style={{ color: 'var(--teal)' }}></i>
                                       ) : isActive ? (
                                         <i className="fas fa-play-circle" style={{ color: 'var(--primary)' }}></i>
                                       ) : (
@@ -322,7 +322,7 @@ const QuranArabicCourse = () => {
                                           resource.resource_format === 'video' ? 'fa-play-circle' :
                                           resource.resource_format === 'audio' ? 'fa-headphones' :
                                           'fa-file-pdf'
-                                        }`} style={{ color: '#9ca3af' }}></i>
+                                        }`} style={{ color: 'var(--muted)' }}></i>
                                       )}
                                     </div>
                                     <div className="lesson-info">

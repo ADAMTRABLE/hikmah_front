@@ -1,12 +1,12 @@
 :root {
-  --aq-primary: #027173;
-  --aq-primary-dark: #015a5a;
-  --aq-secondary: #d4af37;
-  --aq-text: #1e2a1f;
-  --aq-text-light: #6c757d;
-  --aq-border: #e9ecef;
-  --aq-bg: #f8f9fa;
-  --aq-success: #1e8e5a;
+  --aq-primary: var(--deep);
+  --aq-primary-dark: var(--deep);
+  --aq-secondary: var(--gold);
+  --aq-text: var(--ink);
+  --aq-text-light: var(--muted);
+  --aq-border: var(--line);
+  --aq-bg: var(--paper);
+  --aq-success: var(--teal);
   --aq-danger: #c0392b;
   --aq-radius: 12px;
 }
@@ -15,7 +15,6 @@
   max-width: 780px;
   margin: 0 auto;
   padding: 32px 20px 80px;
-  font-family: 'Poppins', sans-serif;
   color: var(--aq-text);
 }
 
@@ -61,8 +60,8 @@
   font-size: 1.05rem;
   color: var(--aq-primary);
   padding: 6px 14px;
-  border-radius: 20px;
-  background: rgba(2,113,115,0.08);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--deep) 8%, transparent);
 }
 
 .legacy .assessment-timer.urgent {
@@ -86,15 +85,14 @@
 
 .legacy .assessment-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--aq-primary), var(--aq-secondary));
+  background: var(--teal);
   transition: width 0.3s ease;
 }
 
 /* ── Question card ────────────────────────────────────── */
 .legacy .assessment-question-card {
-  background: #fff;
+  background: var(--white);
   border-radius: var(--aq-radius);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
   padding: 32px;
   margin-bottom: 28px;
 }
@@ -111,7 +109,7 @@
 .legacy .assessment-type-badge {
   background: var(--aq-bg);
   padding: 4px 12px;
-  border-radius: 20px;
+  border-radius: 10px;
   font-weight: 600;
   color: var(--aq-primary);
 }
@@ -146,7 +144,7 @@
 
 .legacy .assessment-choice.selected {
   border-color: var(--aq-primary);
-  background: rgba(2,113,115,0.06);
+  background: color-mix(in srgb, var(--deep) 6%, transparent);
   font-weight: 600;
 }
 
@@ -198,7 +196,7 @@
   align-items: center;
   gap: 8px;
   padding: 12px 24px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
@@ -209,7 +207,7 @@
 
 .legacy .assessment-btn-primary {
   background: var(--aq-primary);
-  color: #fff;
+  color: var(--white);
 }
 
 .legacy .assessment-btn-primary:hover:not(:disabled) {
@@ -222,7 +220,7 @@
 }
 
 .legacy .assessment-btn-secondary {
-  background: #fff;
+  background: var(--white);
   color: var(--aq-text);
   border: 2px solid var(--aq-border);
 }
@@ -241,7 +239,7 @@
 .legacy .assessment-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.5);
+  background: color-mix(in srgb, var(--ink) 50%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -250,7 +248,7 @@
 }
 
 .legacy .assessment-modal {
-  background: #fff;
+  background: var(--white);
   border-radius: var(--aq-radius);
   padding: 28px;
   max-width: 420px;
@@ -281,15 +279,15 @@
   padding: 28px 32px;
   border-radius: var(--aq-radius);
   margin-bottom: 32px;
-  color: #fff;
+  color: var(--white);
 }
 
 .legacy .assessment-result-banner.passed {
-  background: linear-gradient(135deg, var(--aq-success) 0%, #146840 100%);
+  background: var(--ivory);
 }
 
 .legacy .assessment-result-banner.failed {
-  background: linear-gradient(135deg, var(--aq-danger) 0%, #922b21 100%);
+  background: var(--ivory);
 }
 
 .legacy .assessment-result-banner i:first-child {
@@ -325,9 +323,8 @@
 }
 
 .legacy .assessment-review-card {
-  background: #fff;
+  background: var(--white);
   border-radius: var(--aq-radius);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.05);
   padding: 24px;
 }
 
@@ -363,8 +360,8 @@
   white-space: nowrap;
 }
 
-.legacy .assessment-review-points.full { background: rgba(30,142,90,0.12); color: var(--aq-success); }
-.legacy .assessment-review-points.partial { background: rgba(212,175,55,0.15); color: #a06c0a; }
+.legacy .assessment-review-points.full { background: color-mix(in srgb, var(--teal) 12%, transparent); color: var(--aq-success); }
+.legacy .assessment-review-points.partial { background: color-mix(in srgb, var(--gold) 15%, transparent); color: var(--gold); }
 .legacy .assessment-review-points.none { background: rgba(192,57,43,0.1); color: var(--aq-danger); }
 
 .legacy .assessment-review-choices {
@@ -378,7 +375,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--aq-bg);
   font-size: 0.92rem;
 }
@@ -388,7 +385,7 @@
 }
 
 .legacy .assessment-review-choice.correct {
-  background: rgba(30,142,90,0.1);
+  background: color-mix(in srgb, var(--teal) 10%, transparent);
   color: var(--aq-success);
 }
 
@@ -457,7 +454,7 @@
 }
 
 .legacy .assessment-overview-passed-banner {
-  background: rgba(30,142,90,0.1);
+  background: color-mix(in srgb, var(--teal) 10%, transparent);
   color: var(--aq-success);
   padding: 14px 20px;
   border-radius: 10px;
@@ -490,9 +487,8 @@
   align-items: center;
   gap: 16px;
   padding: 16px 20px;
-  background: #fff;
+  background: var(--white);
   border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   flex-wrap: wrap;
 }
 
@@ -512,13 +508,13 @@
   font-size: 0.78rem;
   font-weight: 700;
   padding: 4px 12px;
-  border-radius: 20px;
+  border-radius: 10px;
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 
 .legacy .assessment-attempt-status.passed {
-  background: rgba(30,142,90,0.12);
+  background: color-mix(in srgb, var(--teal) 12%, transparent);
   color: var(--aq-success);
 }
 
@@ -528,8 +524,8 @@
 }
 
 .legacy .assessment-attempt-status.in-progress {
-  background: rgba(212,175,55,0.15);
-  color: #a06c0a;
+  background: color-mix(in srgb, var(--gold) 15%, transparent);
+  color: var(--gold);
 }
 
 .legacy .assessment-attempt-date {

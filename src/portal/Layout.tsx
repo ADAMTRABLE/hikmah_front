@@ -18,6 +18,30 @@ export default function Layout() {
   useEffect(() => { setOpen(false); setVideo(''); setInfo(null); window.scrollTo(0, 0) }, [pathname])
   useEffect(() => { if (video || info) dialog.current?.showModal(); else dialog.current?.close() }, [video, info])
 
+  const filter = () => {
+    const c = document.querySelector<HTMLElement>('.chip[aria-pressed="true"]')?.dataset.category ?? 'All'
+    const q = document.querySelector<HTMLInputElement>('#search')?.value.toLowerCase() ?? ''
+    document.querySelectorAll<HTMLElement>('.module').forEach(card => {
+      const m = modules.find(x => x.code === card.dataset.code)
+      card.hidden = (c !== 'All' && m?.category !== c) || !card.textContent?.toLowerCase().includes(q)
+    })
+  }
+  const sponsor = () => {
+    const plan = document.querySelector<HTMLSelectElement>('#sponsor-plan')?.value
+    const annual = document.querySelector<HTMLInputElement>('input[name="sponsor-billing-cycle"]:checked')?.value === 'annual'
+    const month = plan === 'advanced' ? 50000 : 30000, year = plan === 'advanced' ? 480000 : 300000
+    const set = (id: string, text: string) => { const el = document.getElementById(id); if (el) el.textContent = text }
+    const ugx = (n: number) => `UGX ${n.toLocaleString('en-US')}`
+    set('sponsor-total', ugx(annual ? year : month))
+    set('sponsor-period', annual ? `${ugx(year / 12)} per month equivalent · One year of study` : 'One month of study')
+    set('sponsor-saving', annual ? `Save ${ugx(month * 12 - year)} per year` : '')
+    set('sponsor-course-limit', `Up to ${plan === 'advanced' ? 3 : 2} active courses`)
+  }
+  const change = (e: FormEvent) => {
+    const t = e.target as HTMLInputElement
+    if (t.id === 'search') filter()
+    if (t.id === 'sponsor-plan' || t.name === 'sponsor-billing-cycle') sponsor()
+  }
   // Behaviour for the static markup converted from index.html
   const click = (e: MouseEvent) => {
     const t = e.target as HTMLElement
@@ -28,22 +52,21 @@ export default function Layout() {
     if (m) setInfo({ title: m.title, text: m.description })
     const chip = t.closest<HTMLElement>('.chip[data-category]')
     if (chip) {
-      const c = chip.dataset.category
       document.querySelectorAll('.chip[data-category]').forEach(x => x.setAttribute('aria-pressed', String(x === chip)))
-      document.querySelectorAll<HTMLElement>('.module').forEach(card => { card.hidden = c !== 'All' && modules.find(x => x.code === card.dataset.code)?.category !== c })
+      filter()
     }
   }
   // Contact, enrolment, donation and sponsorship have no backend endpoint yet
   const submit = (e: FormEvent) => {
     const form = e.target as HTMLFormElement
-    if (form.closest('.legacy')) return
+    if (e.isDefaultPrevented() || form.closest('.legacy')) return
     e.preventDefault()
     let status = form.querySelector('.formstatus')
     if (!status) { status = document.createElement('p'); status.className = 'formstatus'; form.append(status) }
     status.textContent = 'This is not yet available online. Nothing was sent or charged. Please email academy@hikmahsociety.org.'
   }
 
-  return <div className="portal" onClick={click} onSubmit={submit}>
+  return <div className="portal" onClick={click} onSubmit={submit} onChange={change}>
     <header className="nav"><div className="wrap">
       <Link className="brand" to="/"><img src="/portal/img0.png" alt="Hikmah emblem" /><div><b>Hikmah Academy</b><small className="brand-tagline"><span>Seek.</span><span>Learn.</span><span>Serve.</span></small></div></Link>
       <button className="menubtn" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>

@@ -1,13 +1,13 @@
 /* LibraryPage.css */
 
 :root {
-  --primary: #027173;
-  --primary-light: #039e9e;
-  --secondary: #d4af37;
-  --dark: #1e2a1f;
-  --light: #f8f9fa;
-  --gray: #6c757d;
-  --light-gray: #e9ecef;
+  --primary: var(--deep);
+  --primary-light: var(--teal);
+  --secondary: var(--gold);
+  --dark: var(--ink);
+  --light: var(--paper);
+  --gray: var(--muted);
+  --light-gray: var(--line);
   --border-radius: 8px;
 }
 
@@ -18,10 +18,9 @@
 }
 
 .legacy {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
-  color: #333;
-  background-color: #f8f9fa;
+  color: var(--ink);
+  background-color: var(--paper);
 }
 
 .legacy .container {
@@ -32,7 +31,7 @@
 
 /* Library Hero */
 .legacy .library-hero {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  background: var(--deep);
   color: white;
   text-align: center;
   padding: 60px 20px;
@@ -52,7 +51,6 @@
 }
 
 .legacy .arabic-hero {
-  font-family: 'Traditional Arabic', 'Scheherazade New', serif;
   font-size: 2rem;
   margin: 20px 0;
   line-height: 1.8;
@@ -101,7 +99,6 @@
   background: white;
   border-radius: var(--border-radius);
   padding: 20px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   margin-bottom: 30px;
 }
 
@@ -172,7 +169,6 @@
   background: white;
   border-radius: var(--border-radius);
   padding: 20px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   position: sticky;
   top: 20px;
 }
@@ -244,7 +240,7 @@
 }
 
 .legacy .surah-item:hover {
-  background: #e9ecef;
+  background: var(--line);
 }
 
 .legacy .surah-item.active {
@@ -259,14 +255,14 @@
   min-width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: rgba(0,0,0,0.06);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
   font-size: 0.72rem;
   font-weight: 600;
   flex-shrink: 0;
 }
 
 .legacy .surah-item.active .surah-number {
-  background: rgba(255,255,255,0.25);
+  background: color-mix(in srgb, var(--white) 25%, transparent);
 }
 
 .legacy .surah-name {
@@ -371,13 +367,11 @@
   background: white;
   border-radius: var(--border-radius);
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .legacy .resource-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
 .legacy .resource-header {
@@ -387,19 +381,19 @@
 }
 
 .legacy .resource-header.video {
-  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+  background: var(--deep);
 }
 
 .legacy .resource-header.pdf {
-  background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+  background: var(--deep);
 }
 
 .legacy .resource-header.audio {
-  background: linear-gradient(135deg, #45b7d1 0%, #96c93d 100%);
+  background: var(--deep);
 }
 
 .legacy .resource-header.article {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  background: var(--deep);
 }
 
 .legacy .resource-icon {
@@ -408,7 +402,7 @@
   left: 15px;
   width: 40px;
   height: 40px;
-  background: rgba(255, 255, 255, 0.2);
+  background: color-mix(in srgb, var(--white) 20%, transparent);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -421,10 +415,10 @@
   position: absolute;
   bottom: 15px;
   right: 15px;
-  background: rgba(255, 255, 255, 0.2);
+  background: color-mix(in srgb, var(--white) 20%, transparent);
   color: white;
   padding: 4px 10px;
-  border-radius: 20px;
+  border-radius: 10px;
   font-size: 0.8rem;
   font-weight: 500;
 }
@@ -509,7 +503,6 @@
 
 .legacy button.action-btn.locked-action {
   width: 100%;
-  font-family: inherit;
   cursor: pointer;
 }
 
@@ -531,7 +524,6 @@
   background: white;
   border-radius: var(--border-radius);
   padding: 30px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .legacy .section-header {
@@ -579,7 +571,6 @@
   border: 1px solid var(--light-gray);
   border-radius: var(--border-radius);
   font-size: 1rem;
-  font-family: inherit;
 }
 
 .legacy .form-control:focus {
@@ -698,8 +689,8 @@
 .legacy .copyright {
   text-align: center;
   padding-top: 30px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.7);
+  border-top: 1px solid color-mix(in srgb, var(--white) 10%, transparent);
+  color: color-mix(in srgb, var(--white) 70%, transparent);
   font-size: 0.9rem;
 }
 

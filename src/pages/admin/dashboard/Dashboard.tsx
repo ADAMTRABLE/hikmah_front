@@ -64,12 +64,12 @@ const Dashboard = () => {
   }, []);
 
   const cards = [
-    { label: 'Total Users', value: stats.users, icon: 'fa-users', to: '/admin/users', color: '#1a5e63' },
-    { label: 'Courses', value: stats.courses, icon: 'fa-book-quran', to: '/admin/courses', color: '#5cb4b8' },
-    { label: 'Library Resources', value: stats.libraryResources, icon: 'fa-book', to: '/admin/library', color: '#d4af37' },
-    { label: 'Pending Submissions', value: stats.pendingSubmissions, icon: 'fa-inbox', to: '/admin/library', color: '#e67e22', highlight: stats.pendingSubmissions > 0 },
-    { label: 'Upcoming Events', value: stats.upcomingEvents, icon: 'fa-calendar-days', to: '/admin/events', color: '#1a5e63' },
-    { label: 'Pending Booking Requests', value: stats.pendingBookings, icon: 'fa-envelope-open-text', to: '/admin/events', color: '#e67e22', highlight: stats.pendingBookings > 0 },
+    { label: 'Total Users', value: stats.users, icon: 'fa-users', to: '/admin/users', color: 'var(--deep)' },
+    { label: 'Courses', value: stats.courses, icon: 'fa-book-quran', to: '/admin/courses', color: 'var(--teal)' },
+    { label: 'Library Resources', value: stats.libraryResources, icon: 'fa-book', to: '/admin/library', color: 'var(--gold)' },
+    { label: 'Pending Submissions', value: stats.pendingSubmissions, icon: 'fa-inbox', to: '/admin/library', color: 'var(--gold)', highlight: stats.pendingSubmissions > 0 },
+    { label: 'Upcoming Events', value: stats.upcomingEvents, icon: 'fa-calendar-days', to: '/admin/events', color: 'var(--deep)' },
+    { label: 'Pending Booking Requests', value: stats.pendingBookings, icon: 'fa-envelope-open-text', to: '/admin/events', color: 'var(--gold)', highlight: stats.pendingBookings > 0 },
   ];
 
   return (

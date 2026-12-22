@@ -104,3 +104,7 @@
     z-index: 190;
   }
 }
+
+.sidebar{background:var(--deep);border:0;font-family:var(--sans)}
+.navLink,.backToSite{color:var(--ivory);border-radius:7px}
+.navLinkActive{background:var(--teal);color:var(--white)}

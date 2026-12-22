@@ -33,7 +33,7 @@ const AdminHeader = ({ onMenuClick }: AdminHeaderProps) => {
                             <img src={logo} alt="Hikmah Logo" className="logo-img" />
                         </div>
                         <div className="logo-text">
-                            <h2>Hikmah Premier Institute</h2>
+                            <h2>Hikmah Academy</h2>
                             <span>Admin Control Center</span>
                         </div>
                     </div>

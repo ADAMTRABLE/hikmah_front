@@ -1,8 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import api from '../services/api'
-import SocialButtons from './SocialButtons'
 
-interface Info { email: string | null; status: string | null; connected: string[] }
+interface Info { email: string | null; status: string | null }
 const url = '/api/v1/auth/hikmah-email/'
 
 export default function HikmahEmail() {
@@ -23,8 +22,5 @@ export default function HikmahEmail() {
         <div className="field"><label htmlFor="reason">Why do you need a Hikmah email?</label><textarea id="reason" name="reason" required maxLength={500} /></div>
         <button className="btn">Apply</button></form>}
     <p role="status">{msg}</p>
-    <h3>Other sign-in methods</h3>
-    <p>{info?.connected.length ? `Connected: ${info.connected.join(', ')}` : 'None connected yet.'}</p>
-    <SocialButtons />
   </div>
 }

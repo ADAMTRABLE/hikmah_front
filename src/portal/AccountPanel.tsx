@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../services/api'
 import authService from '../services/authService'
@@ -28,6 +28,7 @@ export default function AccountPanel() {
   const [params, setParams] = useSearchParams()
   const signup = params.get('mode') === 'signup'
   const [msg, setMsg] = useState('')
+  const navigate = useNavigate()
   const values = (e: FormEvent<HTMLFormElement>) => Object.fromEntries(new FormData(e.currentTarget)) as Values
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
@@ -37,6 +38,7 @@ export default function AccountPanel() {
     try {
       if (signup) await authService.register({ ...v, ...split(name), username: v.email } as never)
       await login(v.email, v.password)
+      navigate('/', { replace: true })
     } catch (err) { setMsg(signup ? reason(err) : 'Invalid email or password.') }
   }
   const complete = async (e: FormEvent<HTMLFormElement>) => {

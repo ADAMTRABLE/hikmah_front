@@ -2,12 +2,17 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import api from '../services/api'
 
+const cache = new Map<string, unknown[]>()
 export function useData<T>(url: string) {
-  const [data, setData] = useState<T[]>([])
-  const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading')
+  // Keyed by sign-in so one person never sees another's results
+  const key = `${localStorage.getItem('access_token') ?? ''}|${url}`
+  const saved = cache.get(key) as T[] | undefined
+  const [data, setData] = useState<T[]>(saved ?? [])
+  const [state, setState] = useState<'loading' | 'ok' | 'error'>(saved ? 'ok' : 'loading')
   useEffect(() => {
-    api.get(url).then(r => { setData(r.data.results ?? r.data); setState('ok') }).catch(() => setState('error'))
-  }, [url])
+    api.get(url).then(r => { const list = r.data.results ?? r.data; cache.set(key, list); setData(list); setState('ok') })
+      .catch(() => { if (!cache.has(key)) setState('error') })
+  }, [url, key])
   return { data, state }
 }
 const Note = ({ state, empty }: { state: string; empty: string }) =>

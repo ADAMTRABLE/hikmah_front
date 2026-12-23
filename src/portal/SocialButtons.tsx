@@ -26,7 +26,9 @@ export default function SocialButtons({ signup = false }: { signup?: boolean }) 
     if (claims.nonce !== nonce) return
     api.post(`/api/v1/auth/social/${provider}/`, { credential: token }).then(({ data }) => {
       authService.saveTokens(data.access, data.refresh)
-      window.location.assign('/account')
+      // New members finish their profile first; everyone else goes home
+      return api.get('/api/v1/auth/me/').then(({ data: me }) =>
+        window.location.assign(me.is_staff || (me.date_of_birth && me.profession && me.occupation) ? '/' : '/account'))
     }).catch(err => setMsg(err.response?.data?.detail ?? 'Sign-in failed.'))
   }, [])
 

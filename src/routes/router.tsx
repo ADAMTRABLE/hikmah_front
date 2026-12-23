@@ -1,3 +1,5 @@
+import EmailRequests from '../pages/admin/EmailRequests'
+import ResetPassword from '../portal/ResetPassword'
 import LegacyShell from '../portal/LegacyShell'
 // import { createBrowserRouter, Navigate } from "react-router-dom";
 
@@ -140,6 +142,7 @@ export const router = createBrowserRouter([
       { path: '/library', element: <LibraryTabs /> },
       { path: '/subscribe', element: <Plans /> },
       { path: '/about', element: <About /> },
+      { path: '/reset-password', element: <ResetPassword /> },
       { path: '/programs', element: <Programs /> },
       { path: '/essentials', element: <Essentials /> },
       { path: '/lectures', element: <Lectures /> },
@@ -189,6 +192,7 @@ export const router = createBrowserRouter([
       { path: 'events', element: <EventsAdmin /> },
       { path: 'events/bookings/:id', element: <BookingDetail /> },
       { path: 'settings', element: <SubscriptionSettings /> },
+      { path: 'email-requests', element: <EmailRequests /> },
     ],
   },
   {

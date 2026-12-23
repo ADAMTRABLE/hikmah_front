@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import Footer from './pages/Footer'
 import { modules } from './modules'
+import api from '../services/api'
 import './portal.css'
 import './theme.css'
 
@@ -57,10 +58,18 @@ export default function Layout() {
     }
   }
   // Contact, enrolment, donation and sponsorship have no backend endpoint yet
+  const sendContact = async (form: HTMLFormElement) => {
+    let status = form.querySelector('.formstatus')
+    if (!status) { status = document.createElement('p'); status.className = 'formstatus'; form.append(status) }
+    status.textContent = 'Sending…'
+    try { await api.post('/api/v1/enquiries/', Object.fromEntries(new FormData(form))); form.reset(); status.textContent = 'Your message has been sent.' }
+    catch { status.textContent = 'Your message could not be sent. Please try again or email academy@hikmahsociety.org.' }
+  }
   const submit = (e: FormEvent) => {
     const form = e.target as HTMLFormElement
     if (e.isDefaultPrevented() || form.closest('.legacy')) return
     e.preventDefault()
+    if (form.id === 'contact-form') { sendContact(form); return }
     let status = form.querySelector('.formstatus')
     if (!status) { status = document.createElement('p'); status.className = 'formstatus'; form.append(status) }
     status.textContent = 'This is not yet available online. Nothing was sent or charged. Please email academy@hikmahsociety.org.'

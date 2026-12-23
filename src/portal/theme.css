@@ -10,3 +10,4 @@
 .portal .my-learning-hero { display: none; }
 .admin-header { background: var(--paper); border-bottom: 1px solid var(--line); font-family: var(--sans); color: var(--deep); }
 .admin-header * { font-family: var(--sans); }
+.portal .socialbuttons { display: grid; gap: 10px; justify-items: start; margin-top: 12px; }

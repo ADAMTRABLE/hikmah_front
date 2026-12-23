@@ -7,6 +7,7 @@ const navItems = [
   { to: '/admin/courses', label: 'Courses', icon: 'fa-book-quran' },
   { to: '/admin/library', label: 'Library', icon: 'fa-book' },
   { to: '/admin/events', label: 'Events', icon: 'fa-calendar-days' },
+  { to: '/admin/email-requests', label: 'Email Requests', icon: 'fa-envelope' },
   { to: '/admin/settings', label: 'Subscription', icon: 'fa-crown' },
 ];
 

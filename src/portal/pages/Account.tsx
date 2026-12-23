@@ -1,53 +1,63 @@
-import { useState, type FormEvent } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ChangeEvent } from 'react'
 import { useAuth } from '../../context/AuthContext'
-import authService, { type RegisterData } from '../../services/authService'
-import Plans from '../Plans'
-import SocialButtons from '../SocialButtons'
-import HikmahEmail from '../HikmahEmail'
+import subscriptionService from '../../services/subscriptionService'
+import AccountView from './AccountView'
 
-const professions = ['Education & Research', 'Healthcare & Medicine', 'Engineering & Architecture', 'Information Technology', 'Business & Entrepreneurship', 'Finance & Accounting', 'Law & Legal Services', 'Public Administration & Government', 'Religious & Islamic Studies', 'Media & Communications', 'Arts, Design & Creative Services', 'Student', 'Other']
-const signupFields: [string, string, string][] = [['first_name', 'First name', 'text'], ['last_name', 'Last name', 'text'], ['email', 'Email', 'email'], ['contact', 'Telephone', 'tel'], ['location', 'Location', 'text'], ['date_of_birth', 'Date of birth', 'date'], ['occupation', 'Occupation', 'text']]
+const prices: Record<string, { monthly: number; annual: number }> = { learner: { monthly: 30000, annual: 300000 }, advanced: { monthly: 50000, annual: 480000 } }
+const money = (n: number) => `UGX ${n.toLocaleString('en-US')}`
+const live = import.meta.env.VITE_PLANS_ENABLED === 'true'
 
 export default function Account() {
-  const { user, login, logout } = useAuth()
-  const [params, setParams] = useSearchParams()
-  const signup = params.get('mode') === 'signup'
-  const [msg, setMsg] = useState('')
-  const [busy, setBusy] = useState(false)
-  const submit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault(); e.stopPropagation()
-    const v = Object.fromEntries(new FormData(e.currentTarget)) as unknown as RegisterData
-    setBusy(true); setMsg('')
-    try {
-      if (signup) await authService.register(v)
-      await login(v.username, v.password)
-    } catch (err) {
-      const d = (err as { response?: { data?: Record<string, unknown> } }).response?.data
-      setMsg(signup && d ? Object.entries(d).map(([k, m]) => `${k}: ${String(m)}`).join(' | ') : 'Invalid username or password.')
+  const { user } = useAuth()
+  const root = useRef<HTMLDivElement>(null)
+  const [cycle, setCycle] = useState<'monthly' | 'annual'>('annual')
+  const [plan, setPlan] = useState('learner')
+  const q = <T extends Element>(s: string) => root.current!.querySelector<T & HTMLElement>(s)
+  const all = (s: string, fn: (n: HTMLElement) => void) => root.current!.querySelectorAll<HTMLElement>(s).forEach(fn)
+
+  // Same price refresh as index.html
+  useEffect(() => {
+    const annual = cycle === 'annual'
+    const set = (s: string, text: string, show = true) => all(s, n => { n.textContent = text; n.hidden = !show })
+    all('[data-billing-cycle]', b => b.setAttribute('aria-pressed', String(b.dataset.billingCycle === cycle)))
+    for (const [key, r] of Object.entries(prices)) {
+      const saved = r.monthly * 12 - r.annual
+      set(`[data-plan-price="${key}"]`, money(annual ? r.annual / 12 : r.monthly))
+      set(`[data-plan-period="${key}"]`, annual ? 'per month, billed annually' : 'per month')
+      set(`[data-plan-saving="${key}"]`, `Save ${Number((saved / (r.monthly * 12) * 100).toFixed(1))}%`, annual)
+      set(`[data-plan-charge="${key}"]`, `${money(r.annual)} / year`, annual)
     }
-    setBusy(false)
+    const r = prices[plan], saved = r.monthly * 12 - r.annual
+    set('#checkout-amount', money(r[cycle]))
+    set('#checkout-billing-detail', annual ? `${money(r.annual / 12)} per month equivalent · Billed once per year` : 'Billed monthly')
+    set('#checkout-saving', `Save ${money(saved)} per year (${Number((saved / (r.monthly * 12) * 100).toFixed(1))}%)`, annual)
+  }, [cycle, plan, user])
+
+  const click = (e: MouseEvent) => {
+    const t = e.target as HTMLElement
+    const billing = t.closest<HTMLElement>('[data-billing-cycle]')
+    if (billing) setCycle(billing.dataset.billingCycle as 'monthly' | 'annual')
+    const dialog = q<HTMLDialogElement>('#plan-comparison')
+    if (t.closest('#compare-plans')) dialog?.showModal()
+    if (t.closest('.comparison-close') || t === dialog) dialog?.close()
+    const choose = t.closest<HTMLElement>('[data-choose-plan]')?.dataset.choosePlan
+    if (choose) {
+      dialog?.close()
+      if (prices[choose]) { setPlan(choose); q<HTMLSelectElement>('#subscription-plan')!.value = choose }
+      q(prices[choose] ? '#subscription-checkout' : '#auth-panel, #account-dashboard')?.scrollIntoView({ behavior: 'smooth' })
+    }
+    if (t.closest('#subscription-manage')) q('#subscription-checkout')?.scrollIntoView({ behavior: 'smooth' })
   }
-  const input = ([name, label, type]: [string, string, string]) => <div className="field" key={name}><label htmlFor={name}>{label}</label>
-    <input id={name} name={name} type={type} required minLength={signup && name === 'password' ? 12 : undefined} /></div>
-  return <>
-    <section className="page-banner"><div className="wrap"><h1>My Hikmah Account</h1></div></section>
-    <section className="section"><div className="wrap">{user ? <>
-      <h2>Welcome, {user.first_name || user.username}</h2>
-      <p>Subscription: {user.is_subscribed ? 'Active' : 'Not active'}</p>
-      <p><Link className="btn" to="/my/learning">My Learning</Link> {user.is_staff && <Link className="btn secondary" to="/admin">Admin</Link>} <button className="btn secondary" onClick={logout}>Log out</button></p>
-      <HikmahEmail />
-    </> : <form className="form" key={String(signup)} onSubmit={submit}>
-      <h3>{signup ? 'Create your account' : 'Log in'}</h3>
-      {input(['username', signup ? 'Username' : 'Email or username', 'text'])}
-      {signup && <>{signupFields.map(input)}<div className="field"><label htmlFor="profession">Profession</label><select id="profession" name="profession" required defaultValue=""><option value="" disabled>Select your profession</option>{professions.map(p => <option key={p}>{p}</option>)}</select></div></>}
-      {input(['password', signup ? 'Password (12 or more characters)' : 'Password', 'password'])}
-      <button className="btn" disabled={busy}>{busy ? 'Please wait…' : signup ? 'Create account' : 'Log in'}</button>
-      <p className="formstatus" role="alert">{msg}</p>
-      {!signup && <p><Link to="/reset-password">Forgot password?</Link></p>}
-      <SocialButtons />
-      <button type="button" className="linkbtn" onClick={() => setParams({ mode: signup ? 'login' : 'signup' })}>{signup ? 'I already have an account' : 'Create an account'}</button>
-    </form>}</div></section>
-    <Plans />
-  </>
+  const change = (e: ChangeEvent) => { const t = e.target as unknown as HTMLSelectElement; if (t.id === 'subscription-plan') setPlan(t.value) }
+  const submit = async (e: FormEvent) => {
+    const form = e.target as HTMLFormElement
+    if (form.id !== 'subscription-payment-form') return
+    e.preventDefault()
+    const status = q('#subscription-payment-status')!
+    if (!live) { status.textContent = 'Online checkout is awaiting payment provider integration. No payment has been collected.'; return }
+    if (!user) { status.textContent = 'Log in first to subscribe.'; return }
+    try { window.location.href = (await subscriptionService.initiate(undefined, plan, cycle)).redirect_url }
+    catch { status.textContent = 'Payment could not be started. Please try again.' }
+  }
+  return <div ref={root} onClick={click} onChange={change} onSubmit={submit}><AccountView /></div>
 }

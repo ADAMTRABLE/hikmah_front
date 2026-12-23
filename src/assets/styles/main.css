@@ -15,7 +15,8 @@
 }
 
 
-* {
+/* Old resets must not touch the pages taken from index.html */
+:where(:not(.portal, .portal *)) {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -26,9 +27,9 @@ body {
     color: var(--text)
 }
 
-a {
+:where(:not(.portal *)):is(a) {
     text-decoration: none;
-    color: var(--light);
+    color: inherit;
 }
 
 

@@ -2,7 +2,6 @@
 .portal { font-family: Inter, system-ui, sans-serif; }
 .portal .librarytabs { margin-top: 32px; }
 .portal .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
-.portal .section .field { margin-bottom: 20px; }
 .portal .cardcover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 7px; }
 .portal .wrap.librarytabs { display: flex; width: min(1200px, calc(100% - 48px)); margin: 32px auto 0; } .portal .librarytabs + .section { padding-top: 32px; }
 
@@ -10,4 +9,3 @@
 .portal .my-learning-hero { display: none; }
 .admin-header { background: var(--paper); border-bottom: 1px solid var(--line); font-family: var(--sans); color: var(--deep); }
 .admin-header * { font-family: var(--sans); }
-.portal .socialbuttons { display: grid; gap: 10px; justify-items: start; margin-top: 12px; }

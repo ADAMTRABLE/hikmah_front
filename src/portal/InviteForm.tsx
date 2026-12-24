@@ -28,7 +28,7 @@ export default function InviteForm() {
   }
   return <form className="form" id="speaker-form" onSubmit={submit}>
     <div className="field"><label>Instructor</label><select name="sheikh" key={data.length} defaultValue={params.get('instructor') ?? ''}>
-      <option value="">Any instructor</option>{data.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
+      <option value="">Any instructor</option>{data.filter(s => s.group !== 'management').map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
     {fields.map(([name, label, type = 'text']) => <div className="field" key={name}><label htmlFor={name}>{label}</label>
       <input id={name} name={name} type={type} min={type === 'number' ? 1 : undefined} required={name !== 'other_guests' && name !== 'organization'} /></div>)}
     <div className="field"><label>Format</label><select name="service_type" required>{formats.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>

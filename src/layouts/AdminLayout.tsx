@@ -1,13 +1,13 @@
-import { useState } from 'react'
-import { Outlet, Navigate, useLocation } from 'react-router-dom'
-import Header from '../components/AdminHeader'
-import AdminSidebar from '../components/AdminSidebar'
+import { NavLink, Outlet, Navigate, useLocation } from 'react-router-dom'
+import Layout from '../portal/Layout'
+import PageBanner from '../portal/PageBanner'
 import { useAuth } from '../context/AuthContext'
+
+const navItems = [['/admin', 'Control Center'], ['/admin/users', 'Users'], ['/admin/courses', 'Courses'], ['/admin/library', 'Library'], ['/admin/events', 'Events & Instructors'], ['/admin/email-requests', 'Email Requests'], ['/admin/settings', 'Subscription']]
 
 const AdminLayout = () => {
     const { user, isAuthenticated, isLoading } = useAuth();
     const location = useLocation();
-    const [sidebarOpen, setSidebarOpen] = useState(false);
 
     if (isLoading) {
         return (
@@ -33,15 +33,11 @@ const AdminLayout = () => {
     }
 
     return (
-        <>
-            <Header onMenuClick={() => setSidebarOpen((open) => !open)} />
-            <div style={{ display: 'flex' }}>
-                <AdminSidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-                <main style={{ flex: 1, minWidth: 0, background: 'var(--paper)', minHeight: 'calc(100vh - var(--header-h, 76px))' }}>
-                    <Outlet />
-                </main>
-            </div>
-        </>
+        <Layout>
+            <PageBanner eyebrow="Control Center" title="Administration" />
+            <nav className="wrap chips adminnav">{navItems.map(([to, label]) => <NavLink key={to} to={to} end={to === '/admin'} className="chip">{label}</NavLink>)}</nav>
+            <Outlet />
+        </Layout>
     )
 }
 

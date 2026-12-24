@@ -116,7 +116,6 @@ const LibraryAdmin = () => {
     { name: 'url', label: 'Resource URL', type: 'url', required: true, fullWidth: true },
     { name: 'author_name', label: 'Author Name', type: 'text', required: true },
     { name: 'author_initials', label: 'Author Initials', type: 'text', placeholder: 'e.g. IA' },
-    { name: 'icon', label: 'Icon (FontAwesome name)', type: 'text', placeholder: 'play-circle' },
     { name: 'duration', label: 'Duration (video/audio)', type: 'text', placeholder: 'e.g. 45m' },
     { name: 'views', label: 'Views (video)', type: 'text', placeholder: 'e.g. 1.2K' },
     { name: 'listens', label: 'Listens (audio)', type: 'text', placeholder: 'e.g. 980' },

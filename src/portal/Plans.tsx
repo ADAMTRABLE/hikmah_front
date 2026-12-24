@@ -4,8 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import subscriptionService from '../services/subscriptionService'
 
 const plans = { learner: { name: 'Learner', courses: 2, monthly: 30000, annual: 300000 }, advanced: { name: 'Advanced Learner', courses: 3, monthly: 50000, annual: 480000 } }
-// Turn on only after the backend charges by plan and billing cycle.
-const enabled = import.meta.env.VITE_PLANS_ENABLED === 'true'
+const enabled = true
 const money = (n: number) => `UGX ${n.toLocaleString('en-US')}`
 
 export default function Plans() {

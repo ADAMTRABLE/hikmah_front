@@ -37,3 +37,8 @@
 .modalHeader{display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
 .modalClose{border:0;background:none;cursor:pointer;font-size:20px}
 @media(max-width:700px){.formGrid{grid-template-columns:1fr}.page{padding:16px}}
+.page{width:min(1200px,calc(100% - 48px));margin:0 auto;padding:24px 0 72px;background:none}
+.pageHeader{background:none;padding:0}
+.pageHeader :is(h1,h2,p){color:var(--deep)}
+.pageHeader h1{font-size:30px;margin:0}
+.page .page{width:100%;padding:16px 0 0}

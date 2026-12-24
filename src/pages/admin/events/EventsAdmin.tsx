@@ -5,7 +5,7 @@ import AdminTabs from '../shared/AdminTabs';
 import styles from '../shared/admin.module.css';
 import type { ColumnConfig, FieldConfig } from '../shared/types';
 
-interface SheikhRow {
+interface InstructorRow {
   id: number;
   name: string;
   title: string;
@@ -56,9 +56,9 @@ interface BookingRow {
   created_at: string;
 }
 
-const sheikhColumns: ColumnConfig<SheikhRow>[] = [
+const sheikhColumns: ColumnConfig<InstructorRow>[] = [
   { key: 'name', label: 'Name', render: (row) => <span className={styles.cellTitle}>{row.name}</span> },
-  { key: 'title', label: 'Specialty' },
+  { key: 'title', label: 'Role' },
   {
     key: 'is_active',
     label: 'Status',
@@ -71,30 +71,34 @@ const sheikhColumns: ColumnConfig<SheikhRow>[] = [
 ];
 
 const sheikhFields: FieldConfig[] = [
-  { name: 'name', label: 'Name', type: 'text', required: true },
-  { name: 'title', label: 'Specialty', type: 'text', placeholder: 'e.g. Fiqh & Contemporary Issues' },
-  { name: 'avatar_icon', label: 'Icon (FontAwesome name)', type: 'text', placeholder: 'user' },
-  { name: 'bio', label: 'Bio', type: 'textarea', fullWidth: true },
-  { name: 'is_active', label: 'Active (available for events/bookings)', type: 'checkbox', fullWidth: true, defaultValue: true },
+  { name: 'name', label: 'Full Name', type: 'text', required: true },
+  { name: 'title', label: 'Role', type: 'text', required: true, placeholder: 'e.g. Principal Instructor' },
+  { name: 'group', label: 'Team Section', type: 'select', required: true, defaultValue: 'instructor', options: [{ value: 'instructor', label: 'Instructors' }, { value: 'management', label: 'Management' }] },
+  { name: 'position', label: 'Display Order', type: 'number', defaultValue: 0 },
+  { name: 'portrait', label: 'Portrait', type: 'file', fullWidth: true },
+  { name: 'summary', label: 'Summary', type: 'textarea', fullWidth: true },
+  { name: 'bio', label: 'Biography (leave a blank line between paragraphs)', type: 'textarea', fullWidth: true },
+  { name: 'interests', label: 'Teaching Interests (separate with commas)', type: 'text', fullWidth: true },
+  { name: 'is_active', label: 'Show on the website', type: 'checkbox', fullWidth: true, defaultValue: true },
 ];
 
 const EventsAdmin = () => {
   const [tab, setTab] = useState('events');
-  const [sheikhs, setSheikhs] = useState<SheikhRow[]>([]);
+  const [sheikhs, setInstructors] = useState<InstructorRow[]>([]);
   const [optionsReady, setOptionsReady] = useState(false);
 
   useEffect(() => {
-    const loadSheikhs = async () => {
+    const loadInstructors = async () => {
       try {
-        const res = await api.get<SheikhRow[]>('/api/v1/events/sheikhs/');
-        setSheikhs(res.data);
+        const res = await api.get<InstructorRow[]>('/api/v1/events/sheikhs/');
+        setInstructors(res.data);
       } catch {
         // handled by isReady gating below
       } finally {
         setOptionsReady(true);
       }
     };
-    loadSheikhs();
+    loadInstructors();
   }, []);
 
   const sheikhOptions = sheikhs.map((s) => ({ value: s.id, label: s.name }));
@@ -106,13 +110,13 @@ const EventsAdmin = () => {
       label: 'Category',
       render: (row) => (
         <span className={`${styles.badge} ${row.category === 'hikmah' ? styles.badgeApproved : styles.badgeNeutral}`}>
-          {row.category === 'hikmah' ? 'Hikmah Event' : 'Sheikh Invitation'}
+          {row.category === 'hikmah' ? 'Hikmah Event' : 'Instructor Invitation'}
         </span>
       ),
     },
     { key: 'event_type', label: 'Type' },
     { key: 'event_date', label: 'Date', render: (row) => new Date(row.event_date).toLocaleDateString() },
-    { key: 'sheikh_name', label: 'Sheikh', render: (row) => row.sheikh_name || <span className={styles.cellMuted}>—</span> },
+    { key: 'sheikh_name', label: 'Instructor', render: (row) => row.sheikh_name || <span className={styles.cellMuted}>—</span> },
     {
       key: 'is_published',
       label: 'Status',
@@ -129,17 +133,16 @@ const EventsAdmin = () => {
     { name: 'subtitle', label: 'Subtitle', type: 'text' },
     {
       name: 'category', label: 'Category', type: 'select', required: true,
-      options: [{ value: 'hikmah', label: 'Hikmah Event' }, { value: 'invited', label: 'Sheikh Invitation' }],
+      options: [{ value: 'hikmah', label: 'Hikmah Event' }, { value: 'invited', label: 'Instructor Invitation' }],
     },
     { name: 'event_type', label: 'Event Type', type: 'text', placeholder: 'Conference, Workshop, Seminar...' },
-    { name: 'icon', label: 'Icon (FontAwesome name)', type: 'text', placeholder: 'calendar' },
     { name: 'event_date', label: 'Date', type: 'date', required: true },
     { name: 'start_time', label: 'Start Time', type: 'time' },
     { name: 'end_time', label: 'End Time', type: 'time' },
     { name: 'location', label: 'Location', type: 'text' },
     { name: 'status_label', label: 'Status Badge', type: 'text', placeholder: 'e.g. Open for Registration' },
     { name: 'registration_url', label: 'Registration URL', type: 'url', fullWidth: true },
-    { name: 'sheikh', label: 'Featured Sheikh', type: 'select', options: sheikhOptions },
+    { name: 'sheikh', label: 'Featured Instructor', type: 'select', options: sheikhOptions },
     { name: 'description', label: 'Description', type: 'textarea', required: true, fullWidth: true },
     { name: 'is_published', label: 'Published (visible on the public Events page)', type: 'checkbox', fullWidth: true, defaultValue: true },
   ];
@@ -167,14 +170,14 @@ const EventsAdmin = () => {
       <div className={styles.pageHeader}>
         <div>
           <h1>Events</h1>
-          <p>Manage public events, sheikh profiles, and speaker booking requests.</p>
+          <p>Manage public events, instructor profiles, and instructor booking requests.</p>
         </div>
       </div>
 
       <AdminTabs
         tabs={[
           { key: 'events', label: 'Events', icon: 'fa-calendar-days' },
-          { key: 'sheikhs', label: 'Sheikhs', icon: 'fa-user' },
+          { key: 'sheikhs', label: 'Instructors', icon: 'fa-user' },
           { key: 'bookings', label: 'Booking Requests', icon: 'fa-envelope-open-text' },
         ]}
         active={tab}
@@ -195,14 +198,14 @@ const EventsAdmin = () => {
       )}
 
       {tab === 'sheikhs' && (
-        <ResourceManager<SheikhRow>
-          title="Sheikh"
+        <ResourceManager<InstructorRow>
+          title="Instructor"
           listUrl="/api/v1/events/sheikhs/"
           getDetailUrl={(id) => `/api/v1/events/sheikhs/${id}/`}
           columns={sheikhColumns}
           fields={sheikhFields}
           searchableKeys={['name', 'title']}
-          createLabel="Add Sheikh"
+          createLabel="Add Instructor"
         />
       )}
 

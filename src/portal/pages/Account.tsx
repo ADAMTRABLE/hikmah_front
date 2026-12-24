@@ -5,7 +5,6 @@ import AccountView from './AccountView'
 
 const prices: Record<string, { monthly: number; annual: number }> = { learner: { monthly: 30000, annual: 300000 }, advanced: { monthly: 50000, annual: 480000 } }
 const money = (n: number) => `UGX ${n.toLocaleString('en-US')}`
-const live = import.meta.env.VITE_PLANS_ENABLED === 'true'
 
 export default function Account() {
   const { user } = useAuth()
@@ -54,9 +53,8 @@ export default function Account() {
     if (form.id !== 'subscription-payment-form') return
     e.preventDefault()
     const status = q('#subscription-payment-status')!
-    if (!live) { status.textContent = 'Online checkout is awaiting payment provider integration. No payment has been collected.'; return }
     if (!user) { status.textContent = 'Log in first to subscribe.'; return }
-    try { window.location.href = (await subscriptionService.initiate(undefined, plan, cycle)).redirect_url }
+    try { window.location.href = (await subscriptionService.initiate(q<HTMLInputElement>('#discount-code')?.value.trim() || undefined, plan, cycle)).redirect_url }
     catch { status.textContent = 'Payment could not be started. Please try again.' }
   }
   return <div ref={root} onClick={click} onChange={change} onSubmit={submit}><AccountView /></div>

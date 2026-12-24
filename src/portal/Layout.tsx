@@ -9,7 +9,7 @@ import './theme.css'
 
 const nav = [['/', 'Home'], ['/about', 'About'], ['/programs', 'Programs'], ['/courses', 'Courses'], ['/library', 'Library'], ['/events', 'Events'], ['/team', 'Our Team'], ['/contact', 'Contact Us'], ['/faq', 'FAQs']]
 
-export default function Layout() {
+export default function Layout({ children }: { children?: React.ReactNode }) {
   const { pathname } = useLocation()
   const { user } = useAuth()
   const [open, setOpen] = useState(false)
@@ -85,7 +85,7 @@ export default function Layout() {
         <div className="nav-account"><Link className="account-link" to="/account">{user ? 'My Account' : 'Log In'}</Link></div>
       </nav>
     </div></header>
-    <main id="main"><Outlet /></main>
+    <main id="main">{children ?? <Outlet />}</main>
     <Footer />
     <dialog ref={dialog} className="lecture-player-dialog" onClose={() => { setVideo(''); setInfo(null) }}>
       <button className="lecture-player-close" aria-label="Close" onClick={() => dialog.current?.close()}>×</button>

@@ -28,7 +28,7 @@ interface BookingDetailRow {
   created_at: string;
 }
 
-interface SheikhOption {
+interface InstructorOption {
   id: number;
   name: string;
 }
@@ -36,7 +36,7 @@ interface SheikhOption {
 const BookingDetail = () => {
   const { id } = useParams();
   const [item, setItem] = useState<BookingDetailRow | null>(null);
-  const [sheikhName, setSheikhName] = useState('');
+  const [sheikhName, setInstructorName] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
   const [statusReason, setStatusReason] = useState('');
@@ -53,12 +53,12 @@ const BookingDetail = () => {
       setError('');
       const [detailRes, sheikhsRes] = await Promise.all([
         api.get<BookingDetailRow>(`/api/v1/events/bookings/${id}/`),
-        api.get<SheikhOption[]>('/api/v1/events/sheikhs/'),
+        api.get<InstructorOption[]>('/api/v1/events/sheikhs/'),
       ]);
       setItem(detailRes.data);
       setStatusReason(detailRes.data.status_reason || '');
       const sheikh = sheikhsRes.data.find((s) => s.id === detailRes.data.sheikh);
-      setSheikhName(sheikh ? sheikh.name : '');
+      setInstructorName(sheikh ? sheikh.name : '');
     } catch {
       setError('Failed to load this booking request. It may have been deleted.');
     } finally {
@@ -179,7 +179,7 @@ const BookingDetail = () => {
               <dt>Service Type</dt><dd>{item.service_type}</dd>
               <dt>Theme</dt><dd>{item.theme || '—'}</dd>
               <dt>Expected Attendees</dt><dd>{item.attendees}</dd>
-              <dt>Requested Sheikh</dt><dd>{sheikhName || '—'}</dd>
+              <dt>Requested Instructor</dt><dd>{sheikhName || '—'}</dd>
               {item.expectations && (<><dt>Expectations</dt><dd>{item.expectations}</dd></>)}
               {item.other_guests && (<><dt>Other Guests</dt><dd>{item.other_guests}</dd></>)}
               {item.additional_info && (<><dt>Additional Info</dt><dd>{item.additional_info}</dd></>)}

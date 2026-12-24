@@ -14,3 +14,5 @@
 .portal .hikmah-banner:hover a, .portal .hikmah-banner a:focus { animation-play-state: paused; }
 @keyframes hikmah-ticker { to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) { .portal .hikmah-banner { white-space: normal; text-align: center; } .portal .hikmah-banner a { animation: none; padding: 0 16px; } }
+.portal .adminnav { margin-top: 32px; } .portal .adminnav a.active { background: var(--deep); color: var(--white); }
+.portal .wrap.adminnav { width: min(1200px, calc(100% - 48px)); margin: 32px auto 0; } .portal .adminnav a { text-decoration: none; }

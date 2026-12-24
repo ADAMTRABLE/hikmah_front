@@ -48,7 +48,6 @@ const categoryColumns: ColumnConfig<CategoryRow>[] = [
 const categoryFields: FieldConfig[] = [
   { name: 'name', label: 'Name', type: 'text', required: true },
   { name: 'slug', label: 'Slug', type: 'text', required: true, helpText: 'URL-friendly, e.g. quranic-arabic' },
-  { name: 'icon', label: 'Icon (FontAwesome name)', type: 'text', placeholder: 'book' },
   { name: 'description', label: 'Description', type: 'textarea', fullWidth: true },
 ];
 
@@ -109,7 +108,6 @@ const CoursesAdmin = () => {
     },
     { name: 'duration', label: 'Duration', type: 'text', placeholder: 'e.g. 12 weeks' },
     { name: 'rating', label: 'Rating', type: 'text', placeholder: 'e.g. 4.8' },
-    { name: 'icon', label: 'Icon (FontAwesome name)', type: 'text', placeholder: 'book-quran' },
     { name: 'tag', label: 'Badge Tag', type: 'text', placeholder: 'e.g. Popular' },
     { name: 'description', label: 'Short Description', type: 'textarea', required: true, fullWidth: true },
     { name: 'long_description', label: 'Long Description', type: 'textarea', fullWidth: true },

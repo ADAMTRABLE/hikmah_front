@@ -49,7 +49,6 @@ interface LibraryMeta {
 const resourceColumns: ColumnConfig<LibraryResourceRow>[] = [
   { key: 'title', label: 'Title', render: (row) => <span className={styles.cellTitle}>{row.title}</span> },
   { key: 'category', label: 'Category' },
-  { key: 'subcategory', label: 'Subcategory', render: (row) => row.subcategory || <span className={styles.cellMuted}>—</span> },
   { key: 'resource_type', label: 'Type' },
   { key: 'author_name', label: 'Author' },
   {
@@ -108,12 +107,8 @@ const LibraryAdmin = () => {
   const resourceFields: FieldConfig[] = [
     { name: 'title', label: 'Title', type: 'text', required: true, fullWidth: true },
     { name: 'category', label: 'Category', type: 'select', required: true, options: meta.categories },
-    {
-      name: 'subcategory', label: 'Subcategory', type: 'text',
-      placeholder: 'Surah name (for Quran) or tab e.g. Topics, Deep Dives',
-    },
     { name: 'resource_type', label: 'Type', type: 'select', required: true, options: meta.resource_types },
-    { name: 'url', label: 'Resource URL', type: 'url', required: true, fullWidth: true },
+    { name: 'url', label: 'Resource URL (not needed for articles)', type: 'url', fullWidth: true },
     { name: 'author_name', label: 'Author Name', type: 'text', required: true },
     { name: 'author_initials', label: 'Author Initials', type: 'text', placeholder: 'e.g. IA' },
     { name: 'duration', label: 'Duration (video/audio)', type: 'text', placeholder: 'e.g. 45m' },
@@ -122,6 +117,7 @@ const LibraryAdmin = () => {
     { name: 'pages', label: 'Pages (pdf/book)', type: 'text', placeholder: 'e.g. 25 Pages' },
     { name: 'downloads', label: 'Downloads (pdf/book)', type: 'text', placeholder: 'e.g. 845 Downloads' },
     { name: 'description', label: 'Description', type: 'textarea', required: true, fullWidth: true },
+    { name: 'body', label: 'Article Text (blank line between paragraphs)', type: 'textarea', fullWidth: true },
     { name: 'is_published', label: 'Published (visible on the public Library page)', type: 'checkbox', fullWidth: true, defaultValue: true },
   ];
 

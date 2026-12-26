@@ -12,6 +12,7 @@ interface UserRow {
   location: string | null;
   date_of_birth: string | null;
   is_staff: boolean;
+  is_inkwell?: boolean;
   is_active: boolean;
   date_joined: string;
 }
@@ -64,6 +65,7 @@ const fields: FieldConfig[] = [
   { name: 'location', label: 'Location (City, Country)', type: 'text' },
   { name: 'date_of_birth', label: 'Date of Birth', type: 'date' },
   { name: 'password', label: 'Password', type: 'password', required: true, createOnly: true },
+  { name: 'is_inkwell', label: 'Inkwell member (reviews articles)', type: 'checkbox', fullWidth: true },
   {
     name: 'is_staff',
     label: 'Grant admin access',

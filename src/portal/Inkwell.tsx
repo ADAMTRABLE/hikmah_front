@@ -3,12 +3,11 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../services/api'
 import { useData } from './data'
-import samples from './articles.json'
 
 export const genres = ["Theology & Philosophy", "Seerah & Strategy", "Spirituality & Growth", "Family & Gender", "Community & Ummah Issues", "Lifestyle & General"]
 
-interface Row { id: number; title: string; author_name: string; category: string; body?: string; description: string; created_at: string; view_count?: number; like_count?: number }
-interface Article { id: number; title: string; author: string; category: string; body: string; published_at: string; views: number; likes: number }
+interface Row { id: number; title: string; author_name: string; category: string; body?: string; description: string; created_at: string; view_count?: number; like_count?: number; url?: string | null }
+interface Article { id: number; title: string; author: string; category: string; body: string; published_at: string; views: number; likes: number; file?: string | null }
 
 const visitor = () => {
   let v = localStorage.getItem('visitor')
@@ -36,10 +35,7 @@ export default function Inkwell() {
   useEffect(loadMine, [user])
   useEffect(() => { if (open) dialog.current?.showModal() }, [open])
 
-  // The articles typed into index.html are shown until records exist
-  const all: Article[] = data.length
-    ? data.map(r => ({ id: r.id, title: r.title, author: r.author_name, category: r.category, body: r.body || r.description, published_at: r.created_at, views: r.view_count ?? 0, likes: r.like_count ?? 0 }))
-    : state === 'loading' ? [] : samples.map(s => ({ ...s, views: 0, likes: 0 }))
+  const all: Article[] = data.map(r => ({ id: r.id, title: r.title, author: r.author_name, category: r.category, body: r.body || r.description, published_at: r.created_at, views: r.view_count ?? 0, likes: r.like_count ?? 0, file: r.url }))
   const score = (a: Article) => counts[a.id] ?? a
   const newest = (a: Article, b: Article) => b.published_at.localeCompare(a.published_at)
   const matches = all.filter(a => (!genre || a.category === genre) && [a.title, a.author, a.category, a.body].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
@@ -48,7 +44,6 @@ export default function Inkwell() {
       : sort === 'title' ? (a, b) => a.title.localeCompare(b.title) : newest)
 
   const interact = async (a: Article, action: 'view' | 'like') => {
-    if (a.id < 0) return
     try {
       const { data: m } = await api.post(`/api/v1/library/resources/${a.id}/interact/`, { action, visitor: visitor() })
       setCounts(c => ({ ...c, [a.id]: { views: m.view_count, likes: m.like_count } }))
@@ -84,7 +79,6 @@ export default function Inkwell() {
       <div className="sectionhead"><div><div className="eyebrow">Read &amp; Reflect</div><h2>Hikmah Inkwell</h2></div></div>
       <p className="lede portal-intro">Read articles published after editorial review. Explore reflections, Islamic scholarship and contemporary Muslim life.</p>
       <div className="library-tools"><label htmlFor="article-search">Search the Library</label><input id="article-search" type="search" placeholder="Search by title, author or category" value={q} onChange={e => setQ(e.target.value)} /></div>
-      {!data.length && state !== 'loading' && <p className="sample-note">Preview collection from Hikmah Inkwell. Engagement counts start at zero.</p>}
       {!q && all.length > 0 && <div className="latest-section"><h3 className="top-articles-heading">Latest Article</h3>{card([...all].sort(newest)[0], true)}</div>}
       <section className="archive-section">
         <div className="archive-head"><div className="eyebrow">Explore by genre</div><h3>All Articles</h3><p>Browse the complete published collection by topic.</p></div>
@@ -115,7 +109,7 @@ export default function Inkwell() {
     <dialog ref={dialog} className="article-reader" onClose={() => setOpen(null)}>{open && <>
       <div className="reader-head"><div><div className="eyebrow">{open.category}</div><h2>{open.title}</h2><p className="article-byline">{open.author} · {date(open)} · {readingTime(open)}</p>{metrics(open)}</div>
         <button type="button" className="lecture-player-close" aria-label="Close article" onClick={() => dialog.current?.close()}>×</button></div>
-      <div className="article-text">{open.body.split(/\n\s*\n/).filter(Boolean).map((t, i) => <p key={i}>{t}</p>)}</div>
+      <div className="article-text">{open.body.split(/\n\s*\n/).filter(Boolean).map((t, i) => <p key={i}>{t}</p>)}{open.file && <p><a href={open.file} target="_blank" rel="noreferrer">Open attached file</a></p>}</div>
       <button type="button" className="btn secondary reader-close" onClick={() => dialog.current?.close()}>Back to Library</button></>}
     </dialog>
   </div></section>

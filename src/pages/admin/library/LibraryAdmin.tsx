@@ -109,6 +109,7 @@ const LibraryAdmin = () => {
     { name: 'category', label: 'Category', type: 'select', required: true, options: meta.categories },
     { name: 'resource_type', label: 'Type', type: 'select', required: true, options: meta.resource_types },
     { name: 'url', label: 'Resource URL (not needed for articles)', type: 'url', fullWidth: true },
+    { name: 'subcategory', label: 'Surah (Quran only)', type: 'text', placeholder: 'e.g. Al-Fatihah' },
     { name: 'author_name', label: 'Author Name', type: 'text', required: true },
     { name: 'author_initials', label: 'Author Initials', type: 'text', placeholder: 'e.g. IA' },
     { name: 'duration', label: 'Duration (video/audio)', type: 'text', placeholder: 'e.g. 45m' },

@@ -61,7 +61,7 @@ export default function AccountPanel() {
     <div className="eyebrow">Account Overview</div><h3>Welcome, {user.first_name || user.username}</h3>
     <p>Subscription: {user.is_subscribed ? 'Active' : 'Not active'}</p>
     <div className="actions"><button className="btn" type="button" id="subscription-manage">Manage Subscription</button><button className="btn secondary" type="button" onClick={logout}>Log Out</button></div>
-    <div className="actions"><Link className="btn secondary" to="/my/learning">My Learning</Link>{user.is_staff && <Link className="btn secondary" to="/admin">Admin</Link>}</div>
+    <div className="actions"><Link className="btn secondary" to="/my/learning">My Learning</Link>{(user as { is_inkwell?: boolean }).is_inkwell && <Link className="btn secondary" to="/inkwell">Inkwell Desk</Link>}{user.is_staff && <Link className="btn secondary" to="/admin">Admin</Link>}</div>
     <HikmahEmail />
     <Link className="btn secondary" to="/essentials">Explore Modules →</Link>
   </div>

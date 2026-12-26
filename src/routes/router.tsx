@@ -1,3 +1,4 @@
+import InkwellDesk from '../portal/InkwellDesk'
 import EmailRequests from '../pages/admin/EmailRequests'
 import ResetPassword from '../portal/ResetPassword'
 import LegacyShell from '../portal/LegacyShell'
@@ -142,6 +143,7 @@ export const router = createBrowserRouter([
       { path: '/library', element: <LibraryTabs /> },
       { path: '/subscribe', element: <Plans /> },
       { path: '/about', element: <About /> },
+      { path: '/inkwell', element: <InkwellDesk /> },
       { path: '/reset-password', element: <ResetPassword /> },
       { path: '/programs', element: <Programs /> },
       { path: '/essentials', element: <Essentials /> },

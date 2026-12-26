@@ -65,11 +65,24 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
     try { await api.post('/api/v1/enquiries/', Object.fromEntries(new FormData(form))); form.reset(); status.textContent = 'Your message has been sent.' }
     catch { status.textContent = 'Your message could not be sent. Please try again or email academy@hikmahsociety.org.' }
   }
+  const pay = async (form: HTMLFormElement) => {
+    let status = form.querySelector('.formstatus')
+    if (!status) { status = document.createElement('p'); status.className = 'formstatus'; form.append(status) }
+    const value = (s: string) => form.querySelector<HTMLInputElement>(s)?.value ?? ''
+    const donor = { name: value('[name="donor-name"]'), email: value('[name="donor-email"]'), phone: value('[name="donor-phone"]') }
+    const body = form.id === 'donation-form'
+      ? { ...donor, kind: 'donation', cause: value('#donation-cause'), amount: value('#donation-amount') }
+      : { ...donor, kind: 'sponsorship', plan: value('#sponsor-plan'), billing_cycle: value('[name="sponsor-billing-cycle"]:checked') }
+    status.textContent = 'Redirecting to payment…'
+    try { window.location.assign((await api.post('/api/v1/donations/', body)).data.redirect_url) }
+    catch (err) { status.textContent = (err as { response?: { data?: { detail?: string } } }).response?.data?.detail ?? 'Payment could not be started. Please try again.' }
+  }
   const submit = (e: FormEvent) => {
     const form = e.target as HTMLFormElement
     if (e.isDefaultPrevented() || form.closest('.legacy')) return
     e.preventDefault()
     if (form.id === 'contact-form') { sendContact(form); return }
+    if (form.id === 'donation-form' || form.id === 'sponsorship-form') { pay(form); return }
     let status = form.querySelector('.formstatus')
     if (!status) { status = document.createElement('p'); status.className = 'formstatus'; form.append(status) }
     status.textContent = 'This is not yet available online. Nothing was sent or charged. Please email academy@hikmahsociety.org.'
@@ -81,6 +94,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
       <button className="menubtn" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
       <nav className={`navlinks ${open ? 'open' : ''}`}>
         {nav.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'}>{label}</NavLink>)}
+        {(user?.is_staff || (user as { is_inkwell?: boolean } | null)?.is_inkwell) && <NavLink to="/inkwell">Inkwell Desk</NavLink>}
         <Link className="btn" to="/donate">Donate</Link>
         <div className="nav-account"><Link className="account-link" to="/account">{user ? 'My Account' : 'Log In'}</Link></div>
       </nav>

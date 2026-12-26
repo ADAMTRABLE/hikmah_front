@@ -1,3 +1,4 @@
+import api from '../../services/api'
 import { useEffect, useState } from 'react'
 import { useSearchParams, useNavigate } from 'react-router-dom'
 import { FaSpinner, FaCircleCheck, FaClock, FaCircleXmark } from 'react-icons/fa6'
@@ -20,7 +21,9 @@ const PaymentCallback = () => {
 
     const check = async () => {
       try {
-        const subscription = await subscriptionService.verify(orderTrackingId)
+        const subscription = searchParams.get('type') === 'donation'
+          ? (await api.get(`/api/v1/donations/verify/${orderTrackingId}/`)).data
+          : await subscriptionService.verify(orderTrackingId)
         if (subscription.status === 'completed') {
           setOutcome('success')
         } else if (subscription.status === 'failed') {
@@ -50,8 +53,8 @@ const PaymentCallback = () => {
           <>
             <div className="callback-icon success"><FaCircleCheck /></div>
             <h2>You're all set!</h2>
-            <p>Payment successful — your subscription is active for the next year.</p>
-            <button className="callback-btn" onClick={() => navigate('/')}>Go to courses</button>
+            <p>{searchParams.get('type') === 'donation' ? 'Thank you. Your contribution has been received.' : 'Payment successful. Your subscription is active.'}</p>
+            <button className="callback-btn" onClick={() => navigate('/')}>Go to home</button>
           </>
         )}
 
@@ -72,7 +75,7 @@ const PaymentCallback = () => {
             <div className="callback-icon failed"><FaCircleXmark /></div>
             <h2>Payment not confirmed</h2>
             <p>We couldn't confirm your payment. If money left your account, please contact support.</p>
-            <button className="callback-btn secondary" onClick={() => navigate('/subscribe')}>Try again</button>
+            <button className="callback-btn secondary" onClick={() => navigate(searchParams.get('type') === 'donation' ? '/donate' : '/subscribe')}>Try again</button>
           </>
         )}
       </div>

@@ -2,13 +2,14 @@ import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 're
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import Footer from './pages/Footer'
+import { AudioProvider } from './audio'
 import Announcements from './Announcements'
 import { modules } from './modules'
 import api from '../services/api'
 import './portal.css'
 import './theme.css'
 
-const nav = [['/', 'Home'], ['/about', 'About'], ['/programs', 'Programs'], ['/courses', 'Courses'], ['/library', 'Library'], ['/tafsir', 'Tafsir'], ['/events', 'Events'], ['/team', 'Our Team'], ['/contact', 'Contact Us'], ['/faq', 'FAQs']]
+const nav = [['/', 'Home'], ['/about', 'About'], ['/programs', 'Programs'], ['/library', 'Library'], ['/events', 'Events'], ['/team', 'Our Team'], ['/contact', 'Contact Us'], ['/faq', 'FAQs']]
 
 export default function Layout({ children }: { children?: React.ReactNode }) {
   const { pathname } = useLocation()
@@ -90,7 +91,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
   }
 
   return <div className="portal" onClick={click} onSubmit={submit} onChange={change}>
-    <header className="nav"><div className="wrap">
+    <div className="site-sticky"><header className="nav"><div className="wrap">
       <Link className="brand" to="/"><img src="/portal/img0.png" alt="Hikmah emblem" /><div><b>Hikmah Academy</b><small className="brand-tagline"><span>Seek.</span><span>Learn.</span><span>Serve.</span></small></div></Link>
       <button className="menubtn" aria-expanded={open} onClick={() => setOpen(!open)}>Menu</button>
       <nav className={`navlinks ${open ? 'open' : ''}`}>
@@ -101,7 +102,8 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
       </nav>
     </div></header>
     <Announcements />
-    <main id="main">{children ?? <Outlet />}</main>
+    </div>
+    <AudioProvider><main id="main">{children ?? <Outlet />}</main></AudioProvider>
     <Footer />
     <dialog ref={dialog} className="lecture-player-dialog" onClose={() => { setVideo(''); setInfo(null) }}>
       <button className="lecture-player-close" aria-label="Close" onClick={() => dialog.current?.close()}>×</button>

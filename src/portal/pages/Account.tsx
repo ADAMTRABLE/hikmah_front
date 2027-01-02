@@ -38,14 +38,18 @@ export default function Account() {
     if (billing) setCycle(billing.dataset.billingCycle as 'monthly' | 'annual')
     const dialog = q<HTMLDialogElement>('#plan-comparison')
     if (t.closest('#compare-plans')) dialog?.showModal()
-    if (t.closest('.comparison-close') || t === dialog) dialog?.close()
+    const checkout = q<HTMLDialogElement>('#subscription-checkout')
+    const openCheckout = () => { if (user) checkout?.showModal(); else q('#auth-panel')?.scrollIntoView({ behavior: 'smooth' }) }
+    if (t.closest('.comparison-close')) t.closest('dialog')?.close()
+    if (t === dialog || t === checkout) (t as HTMLDialogElement).close()
     const choose = t.closest<HTMLElement>('[data-choose-plan]')?.dataset.choosePlan
     if (choose) {
       dialog?.close()
       if (prices[choose]) { setPlan(choose); q<HTMLSelectElement>('#subscription-plan')!.value = choose }
-      q(prices[choose] ? '#subscription-checkout' : '#auth-panel, #account-dashboard')?.scrollIntoView({ behavior: 'smooth' })
+      if (prices[choose]) openCheckout()
+      else q('#auth-panel, #account-dashboard')?.scrollIntoView({ behavior: 'smooth' })
     }
-    if (t.closest('#subscription-manage')) q('#subscription-checkout')?.scrollIntoView({ behavior: 'smooth' })
+    if (t.closest('#subscription-manage')) openCheckout()
   }
   const change = (e: ChangeEvent) => { const t = e.target as unknown as HTMLSelectElement; if (t.id === 'subscription-plan') setPlan(t.value) }
   const submit = async (e: FormEvent) => {

@@ -52,6 +52,7 @@ export default function QuranArabicCourse() {
   const [done, setDone] = useState<number[]>([])
   const [tests, setTests] = useState<Test[]>([])
   const [msg, setMsg] = useState('')
+  const [tab, setTab] = useState('Summary')
   const load = () => api.get(`/api/v1/courses/${id}/`).then(r => setCourse(r.data)).catch(() => setMsg('Could not load this course.'))
   useEffect(() => {
     load()
@@ -84,35 +85,37 @@ export default function QuranArabicCourse() {
     catch (e) { setMsg((e as { response?: { data?: { detail?: string } } }).response?.data?.detail ?? 'Could not issue the certificate.') }
   }
 
-  return <section className="section"><div className="wrap">
-    <Link to="/courses">← Back to Courses</Link><h2>{course.title}</h2>
+  return <section className="section study-page"><div className="wrap study-wrap">
+    <div className="study-top"><Link className="back-link btn secondary" to="/courses">← Back to Courses</Link></div><h2>{course.title}</h2>
     <p className="article-byline">{course.instructor_name} · {course.average_rating ? `${course.average_rating} ★ (${course.rating_count})` : 'Not yet rated'} · {done.filter(d => lessons.some(l => l.id === d)).length} of {lessons.length} lessons complete</p>
     {isAuthenticated && <button type="button" className="btn secondary" onClick={certificate}>Get certificate</button>}
     <p role="status">{msg}</p>
-    <div className="study">
-      <nav className="curriculum">{course.topics.map(t => <div key={t.id}><h4>{t.title}</h4>
-        {t.subtopics.map(l => <button key={l.id} type="button" className="chip" aria-pressed={l.id === lesson?.id} onClick={() => setLessonId(l.id)}>{done.includes(l.id) ? '✓ ' : ''}{l.is_locked ? '🔒 ' : ''}{l.title}</button>)}
+    <div className="study-layout">
+      <aside className="curriculum-panel"><div className="eyebrow">Curriculum</div><progress style={{ width: '100%' }} aria-label="Course progress" max={lessons.length || 1} value={done.filter(d => lessons.some(l => l.id === d)).length} />{course.topics.map(t => <div key={t.id}><h4>{t.title}</h4>
+        {t.subtopics.map(l => <button key={l.id} type="button" className="curriculum-item" aria-current={l.id === lesson?.id} onClick={() => setLessonId(l.id)}>{done.includes(l.id) ? '✓ ' : ''}{l.is_locked ? '🔒 ' : ''}{l.title}</button>)}
         {tests.filter(x => x.topic === t.id).map(x => <Link key={x.id} to={`/assessments/${x.id}`}>Test: {x.name}</Link>)}</div>)}
         {tests.filter(x => !x.topic).map(x => <Link key={x.id} className="btn secondary" to={`/assessments/${x.id}`}>{x.name}</Link>)}
-      </nav>
-      {!lesson ? <div className="empty-state">No lessons have been added yet.</div> : <div>
+      </aside>
+      {!lesson ? <div className="empty-state">No lessons have been added yet.</div> : <div className="study-content">
         <h3>{topic?.title}: {lesson.title}</h3>
         {lesson.is_locked ? <div className="screen empty-state">{lesson.lock_reason === 'test' ? <p>Take the earlier module test and read your corrections to open this module.</p>
               : <><p>This topic is for subscribers.</p><Link className="btn" to="/account">Subscribe to unlock</Link></>}</div>
-          : video ? isFile(video.url!) ? <video className="screen" controls src={video.url!} />
-            : <iframe className="screen" title={video.title} src={embed(video.url!)} allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen />
+          : video ? <div className="study-video">{isFile(video.url!) ? <video controls src={video.url!} />
+            : <iframe title={video.title} src={embed(video.url!)} allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen />}</div>
           : <div className="screen reading">{lesson.notes ? <Notes text={lesson.notes} /> : <p>{lesson.description || 'No video or notes yet.'}</p>}</div>}
         {!lesson.is_locked && <>
-          {(others.length > 0 || (video && lesson.notes)) && <div className="form"><h3>Resources</h3>
-            {video && lesson.notes && <details><summary>Lesson notes</summary><Notes text={lesson.notes} /></details>}
-            {others.map(r => r.resource_format === 'audio' ? <div key={r.id}><p>{r.title}</p><audio controls src={r.url ?? ''} /></div>
-              : <p key={r.id}><a href={r.url ?? '#'} target="_blank" rel="noreferrer">{r.title}</a></p>)}</div>}
           <div className="actions">
             <button type="button" className="btn secondary" disabled={index === 0} onClick={() => setLessonId(lessons[index - 1].id)}>← Previous</button>
             <button type="button" className="btn" disabled={done.includes(lesson.id)} onClick={complete}>{done.includes(lesson.id) ? 'Completed' : 'Mark complete'}</button>
             <button type="button" className="btn secondary" disabled={index === lessons.length - 1} onClick={() => setLessonId(lessons[index + 1].id)}>Next →</button>
           </div>
-          {isAuthenticated ? <Discussion lesson={lesson.id} moderator={!!user?.is_staff} /> : <p><Link to="/account">Log in</Link> to join the discussion.</p>}
+          <div className="study-tabs">{['Summary', 'Resources', 'Comments'].map(n => <button key={n} type="button" aria-selected={tab === n} onClick={() => setTab(n)}>{n}</button>)}</div>
+          <div className="study-tab-content">
+            {tab === 'Summary' && (lesson.notes && video ? <Notes text={lesson.notes} /> : <p>{lesson.description || 'A lesson summary will appear here when the instructor adds one.'}</p>)}
+            {tab === 'Resources' && (others.length ? others.map(r => r.resource_format === 'audio' ? <div key={r.id}><p>{r.title}</p><audio controls src={r.url ?? ''} /></div>
+              : <p key={r.id}><a href={r.url ?? '#'} target="_blank" rel="noreferrer">{r.title}</a></p>) : <p>No resources for this lesson yet.</p>)}
+            {tab === 'Comments' && (isAuthenticated ? <Discussion lesson={lesson.id} moderator={!!user?.is_staff} /> : <p><Link to="/account">Log in</Link> to join the discussion.</p>)}
+          </div>
         </>}
         {isAuthenticated && <p>{course.my_rating ? `You rated this course ${course.my_rating} ★` : <>Rate this course: {[1, 2, 3, 4, 5].map(n => <button key={n} type="button" className="chip" onClick={() => rate(n)}>{n} ★</button>)}</>}</p>}
       </div>}

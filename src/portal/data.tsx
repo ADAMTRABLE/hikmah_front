@@ -39,12 +39,14 @@ function Loop({ items, double, empty }: { items: Ev[]; double?: boolean; empty: 
       <div className="event-loop-track">{group(false)}{group(true)}</div></div>
   })}</>
 }
-export function EventList({ limit }: { limit?: number }) {
+export function EventList({ limit, when }: { limit?: number; when?: 'upcoming' | 'past' }) {
   const { data, state } = useData<Ev>('/api/v1/events/')
   const today = new Date().toLocaleDateString('en-CA')
   const sorted = [...data].sort((a, b) => a.event_date.localeCompare(b.event_date))
   const upcoming = sorted.filter(e => e.event_date >= today)
   const none = <Note state={state} empty="No upcoming events have been announced." />
+  if (when === 'upcoming') return <Loop items={upcoming} empty={none} />
+  if (when === 'past') return <Loop items={sorted.filter(e => e.event_date < today).reverse()} double empty={<Note state={state} empty="No past events have been listed." />} />
   if (limit) return <Loop items={upcoming} empty={none} />
   return <>{([['Upcoming Events', upcoming, none], ['Past Events', sorted.filter(e => e.event_date < today).reverse(), <Note state={state} empty="No past events have been listed." />]] as const).map(([title, items, empty]) =>
     <div className="event-section" key={title}><h3 className="event-group-title">{title}</h3><Loop items={items} double empty={empty} /></div>)}</>
@@ -63,7 +65,7 @@ function Profile({ s, management }: { s: Sheikh; management?: boolean }) {
   return <article className={`teamcard ${management ? 'management-card' : ''}`}>
     <div className="teamphoto">{s.portrait ? <img src={mediaUrl(s.portrait)} alt="" /> : <span className="initials">{initials(s.name)}</span>}</div>
     <div><h3>{s.name}</h3><p className="role">{s.title}</p>
-      {!management && <div className="team-actions"><Link className="btn secondary" to={`/instructor?id=${s.id}`}>Biography</Link><Link className="btn secondary" to={`/events?instructor=${s.id}`}>Invite for an Event</Link></div>}</div>
+      {!management && <div className="team-actions"><Link className="btn secondary" to={`/instructor?id=${s.id}`}>Biography</Link><Link className="btn secondary" to={`/speaker-invite?instructor=${s.id}`}>Invite for an Event</Link></div>}</div>
   </article>
 }
 const mediaUrl = (u: string) => u.startsWith('/media') ? `${api.defaults.baseURL ?? ''}${u}` : u
@@ -81,6 +83,6 @@ export function Biography() {
     <div><div className="eyebrow">Academic leadership</div><h2>{s.name}</h2><div className="role">{s.title} · Hikmah Academy</div>
       {paragraphs.length ? paragraphs.map((x, i) => <p key={i}>{x}</p>) : <p>Biography to be added.</p>}
       {tags.length > 0 && <><h3>Teaching Interests</h3><div className="interest-tags">{tags.map(x => <span key={x}>{x}</span>)}</div></>}
-      <div className="actions biography-actions"><Link className="btn" to={`/events?instructor=${s.id}`}>Invite for an Event ↗</Link><Link to="/team">← Our Team</Link></div></div>
+      <div className="actions biography-actions"><Link className="btn" to={`/speaker-invite?instructor=${s.id}`}>Invite for an Event ↗</Link><Link to="/courses">← Our Instructors</Link></div></div>
   </div>
 }

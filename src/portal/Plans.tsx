@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import subscriptionService from '../services/subscriptionService'
 
-const plans = { learner: { name: 'Learner', courses: 2, monthly: 30000, annual: 300000 }, advanced: { name: 'Advanced Learner', courses: 3, monthly: 50000, annual: 480000 } }
+const plans = { learner: { name: 'Standard', courses: 2, monthly: 30000, annual: 300000 }, advanced: { name: 'Premium', courses: 3, monthly: 50000, annual: 480000 } }
 const enabled = true
 const money = (n: number) => `UGX ${n.toLocaleString('en-US')}`
 

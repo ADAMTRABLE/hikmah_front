@@ -102,18 +102,16 @@ import { createBrowserRouter, Navigate } from 'react-router-dom'
 import Home from '../portal/pages/Home'
 import About from '../portal/pages/About'
 import Programs from '../portal/pages/Programs'
-import Essentials from '../portal/pages/Essentials'
-import Lectures from '../portal/pages/Lectures'
 import Donate from '../portal/pages/Donate'
 import Instructor from '../portal/pages/Instructor'
 import Team from '../portal/pages/Team'
 import Events from '../portal/pages/Events'
+import SpeakerInvite from '../portal/pages/SpeakerInvite'
 import Account from '../portal/pages/Account'
-import Recordings from '../portal/pages/Recordings'
 import Contact from '../portal/pages/Contact'
 import Faq from '../portal/pages/Faq'
 import Layout from '../portal/Layout'
-import LibraryTabs from '../portal/LibraryTabs'
+import Inkwell, { ArticlePage, SubmitArticle } from '../portal/Inkwell'
 import Plans from '../portal/Plans'
 
 import AdminLayout from '../layouts/AdminLayout'
@@ -144,7 +142,9 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: '/events', element: <Events /> },
-      { path: '/library', element: <LibraryTabs /> },
+      { path: '/library', element: <Inkwell /> },
+      { path: '/library/submit', element: <SubmitArticle /> },
+      { path: '/library/:id', element: <ArticlePage /> },
       { path: '/subscribe', element: <Plans /> },
       { path: '/about', element: <About /> },
       { path: '/certificate/:number', element: <CertificatePage /> },
@@ -152,13 +152,14 @@ export const router = createBrowserRouter([
       { path: '/inkwell', element: <InkwellDesk /> },
       { path: '/reset-password', element: <ResetPassword /> },
       { path: '/programs', element: <Programs /> },
-      { path: '/essentials', element: <Essentials /> },
-      { path: '/lectures', element: <Lectures /> },
+      { path: '/essentials', element: <Navigate to='/courses' replace /> },
+      { path: '/lectures', element: <Navigate to='/courses' replace /> },
       { path: '/donate', element: <Donate /> },
       { path: '/instructor', element: <Instructor /> },
+      { path: '/speaker-invite', element: <SpeakerInvite /> },
       { path: '/team', element: <Team /> },
       { path: '/account', element: <Account /> },
-      { path: '/recordings', element: <Recordings /> },
+      { path: '/recordings', element: <Navigate to='/courses' replace /> },
       { path: '/contact', element: <Contact /> },
       { path: '/faq', element: <Faq /> },
       { element: <LegacyShell />, children: [

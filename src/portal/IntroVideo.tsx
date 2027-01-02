@@ -11,9 +11,10 @@ const embed = (url: string) => {
 export default function IntroVideo() {
   const [url, setUrl] = useState('')
   useEffect(() => { api.get('/api/v1/site/').then(r => setUrl(r.data.intro_video_url)).catch(() => {}) }, [])
-  if (!url) return null
-  return <section className="section"><div className="wrap"><h2>Introduction</h2>
-    {/\.(mp4|webm)(\?|$)/i.test(url) ? <video className="introvideo" src={url} controls preload="metadata" />
+  return <div className="intro-video-box" aria-label="Academy introduction video">
+    {!url ? <div className="intro-screen"><div className="intro-play" aria-hidden="true">▶</div><div className="eyebrow">Welcome to Hikmah Academy</div><h3>Get to know the Academy</h3><p>Introduction video coming soon</p></div>
+      : /\.(mp4|webm)(\?|$)/i.test(url) ? <video className="introvideo" src={url} controls preload="metadata" />
       : <iframe className="introvideo" src={embed(url)} title="Introduction to Hikmah Academy" allow="fullscreen; picture-in-picture" allowFullScreen />}
-  </div></section>
+    <div className="intro-caption">Introduction to Hikmah Academy {!url && <span>Coming soon</span>}</div>
+  </div>
 }

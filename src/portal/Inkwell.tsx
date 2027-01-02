@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../services/api'
 import { useData } from './data'
+import { useAudio } from './audio'
 
 export const genres = ["Theology & Philosophy", "Seerah & Strategy", "Spirituality & Growth", "Family & Gender", "Community & Ummah Issues", "Lifestyle & General"]
 
@@ -17,48 +18,88 @@ const visitor = () => {
 const readingTime = (a: Article) => `${Math.max(1, Math.ceil(a.body.trim().split(/\s+/).length / 200))} min read`
 const date = (a: Article) => new Date(a.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 
-export default function Inkwell() {
-  const { user } = useAuth()
+function useArticles() {
   const { data, state } = useData<Row>('/api/v1/library/resources/?type=article')
+  const all: Article[] = data.map(r => ({ id: r.id, title: r.title, author: r.author_name, category: r.category, body: r.body || r.description, published_at: r.created_at, views: r.view_count ?? 0, likes: r.like_count ?? 0, file: r.url }))
+  return { all, state }
+}
+function useMetrics() {
+  const [counts, setCounts] = useState<Record<number, { views: number; likes: number }>>({})
+  const [liked, setLiked] = useState<number[]>(() => JSON.parse(localStorage.getItem('liked') ?? '[]'))
+  const interact = useCallback(async (id: number, action: 'view' | 'like') => {
+    try {
+      const { data: m } = await api.post(`/api/v1/library/resources/${id}/interact/`, { action, visitor: visitor() })
+      setCounts(c => ({ ...c, [id]: { views: m.view_count, likes: m.like_count } }))
+      if (action === 'like') setLiked(l => {
+        const next = l.includes(id) ? l.filter(x => x !== id) : [...l, id]
+        localStorage.setItem('liked', JSON.stringify(next)); return next
+      })
+    } catch { /* counts stay as they were */ }
+  }, [])
+  const score = (a: Article) => counts[a.id] ?? a
+  const metrics = (a: Article) => <div className="article-metrics"><span className="metric-views">{score(a).views} views</span>
+    <button type="button" className="metric-like" aria-pressed={liked.includes(a.id)} onClick={() => interact(a.id, 'like')}>{liked.includes(a.id) ? '♥' : '♡'} {score(a).likes}</button></div>
+  return { score, metrics, interact }
+}
+const Banner = () => <section className="page-banner inkwell-page-banner"><div className="flowphotos" aria-hidden="true"><span /><span /><span /></div><div className="wrap"><div className="eyebrow">Our Collection</div><h1>Hikmah Inkwell</h1></div></section>
+export default function Inkwell() {
+  const { all, state } = useArticles()
+  const { score, metrics } = useMetrics()
+  const { button } = useAudio()
   const [q, setQ] = useState('')
   const [genre, setGenre] = useState('')
   const [sort, setSort] = useState('newest')
   const [limit, setLimit] = useState(9)
-  const [open, setOpen] = useState<Article | null>(null)
-  const [counts, setCounts] = useState<Record<number, { views: number; likes: number }>>({})
-  const [liked, setLiked] = useState<number[]>(() => JSON.parse(localStorage.getItem('liked') ?? '[]'))
-  const [mine, setMine] = useState<{ id: number; title: string; status: string }[]>([])
-  const [msg, setMsg] = useState('')
-  const dialog = useRef<HTMLDialogElement>(null)
-  const canSubmit = !!user?.is_subscribed
-  const loadMine = () => { if (user) api.get('/api/v1/library/submissions/mine/').then(r => setMine(r.data)).catch(() => {}) }
-  useEffect(loadMine, [user])
-  useEffect(() => { if (open) dialog.current?.showModal() }, [open])
-
-  const all: Article[] = data.map(r => ({ id: r.id, title: r.title, author: r.author_name, category: r.category, body: r.body || r.description, published_at: r.created_at, views: r.view_count ?? 0, likes: r.like_count ?? 0, file: r.url }))
-  const score = (a: Article) => counts[a.id] ?? a
   const newest = (a: Article, b: Article) => b.published_at.localeCompare(a.published_at)
   const matches = all.filter(a => (!genre || a.category === genre) && [a.title, a.author, a.category, a.body].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
     .sort(sort === 'popular' ? (a, b) => score(b).views - score(a).views || newest(a, b)
       : sort === 'liked' ? (a, b) => score(b).likes - score(a).likes || newest(a, b)
       : sort === 'title' ? (a, b) => a.title.localeCompare(b.title) : newest)
+  return <div className="pageview"><Banner /><section className="section inkwell-archive"><div className="wrap">
+    <div className="inkwell-nav"><Link className="btn" to="/library/submit">Submit an Article</Link></div>
+    <div className="sectionhead"><h2>Explore the collection</h2><p className="lede">Browse by genre, search for a subject, or sort published articles.</p></div>
+    <div className="inkwell-filters"><div className="archive-filters" role="group" aria-label="Article genres">{['', ...genres].map(g =>
+        <button key={g} type="button" className="archive-filter" aria-pressed={genre === g} onClick={() => { setGenre(g); setLimit(9) }}>{g || 'All Articles'}</button>)}</div>
+      <div className="inkwell-search-row"><div className="library-tools"><label htmlFor="article-search">Search the Library</label><input id="article-search" type="search" placeholder="Search by title, author or category" value={q} onChange={e => setQ(e.target.value)} /></div>
+        <div className="archive-sort"><label htmlFor="archive-sort">Sort by</label><select id="archive-sort" value={sort} onChange={e => setSort(e.target.value)}>
+          <option value="newest">Newest first</option><option value="popular">Most viewed</option><option value="liked">Most liked</option><option value="title">Title A–Z</option></select></div></div></div>
+    <p className="article-list-status" aria-live="polite">{matches.length ? `Showing ${Math.min(limit, matches.length)} of ${matches.length} articles` : ''}</p>
+    <div className="library-grid inkwell-article-grid">{matches.slice(0, limit).map(a => <article className="article-card" key={a.id}>
+      <span className="eyebrow">{a.category}</span><h3>{a.title}</h3><p className="article-byline">{a.author} · {readingTime(a)}</p><p className="article-date">{date(a)}</p>
+      {metrics(a)}<div className="inkwell-card-actions">{button(a)}<Link className="btn secondary read-article" to={`/library/${a.id}`}>Read Article</Link></div></article>)}
+      {!matches.length && <div className="empty-state">{state === 'loading' ? 'Loading…' : state === 'error' ? 'Could not load articles. Refresh the page.' : 'No published articles match this selection.'}</div>}</div>
+    {matches.length > limit && <button type="button" className="btn secondary" onClick={() => setLimit(limit + 9)}>Show More Articles</button>}
+  </div></section></div>
+}
 
-  const interact = async (a: Article, action: 'view' | 'like') => {
-    try {
-      const { data: m } = await api.post(`/api/v1/library/resources/${a.id}/interact/`, { action, visitor: visitor() })
-      setCounts(c => ({ ...c, [a.id]: { views: m.view_count, likes: m.like_count } }))
-      if (action === 'like') setLiked(l => {
-        const next = l.includes(a.id) ? l.filter(x => x !== a.id) : [...l, a.id]
-        localStorage.setItem('liked', JSON.stringify(next)); return next
-      })
-    } catch { setMsg('That could not be saved.') }
-  }
-  const metrics = (a: Article) => <div className="article-metrics"><span className="metric-views">{score(a).views} views</span>
-    <button type="button" className="metric-like" aria-pressed={liked.includes(a.id)} onClick={() => interact(a, 'like')}>{liked.includes(a.id) ? '♥' : '♡'} {score(a).likes}</button></div>
-  const card = (a: Article, latest = false) => <article className={`article-card ${latest ? 'latest-card' : ''}`} key={a.id}>
-    <span className="eyebrow">{a.category}</span><h3>{a.title}</h3><p className="article-byline">{a.author} · {readingTime(a)}</p><p className="article-date">{date(a)}</p>
-    {metrics(a)}<button type="button" className="btn secondary read-article" onClick={() => { setOpen(a); interact(a, 'view') }}>Read Article →</button></article>
+export function ArticlePage() {
+  const id = Number(useParams().id)
+  const { all, state } = useArticles()
+  const { metrics, interact } = useMetrics()
+  const { button } = useAudio()
+  const [size, setSize] = useState(17)
+  const a = all.find(x => x.id === id)
+  const found = !!a
+  useEffect(() => { if (found) interact(id, 'view') }, [found, id, interact])
+  const step = (n: number) => setSize(s => Math.min(26, Math.max(14, s + n)))
+  return <section className="inkwell-reading"><div className="wrap reader-page-wrap">
+    <div className="reader-nav"><Link className="btn secondary" to="/library">← Back to Library</Link></div>
+    {!a ? <p className="empty-state">{state === 'loading' ? 'Loading…' : 'This article is not available.'}</p> : <>
+      <div className="reader-page-sticky"><div className="reader-page-heading"><div><div className="eyebrow">{a.category}</div><h1>{a.title}</h1><p className="article-byline">{a.author} · {date(a)} · {readingTime(a)}</p></div>
+        <div className="reader-font-controls" role="group" aria-label="Article font size"><button type="button" aria-label="Decrease font size" onClick={() => step(-1)}>A−</button>
+          <input type="range" min={14} max={26} value={size} aria-label="Reading font size" onChange={e => setSize(Number(e.target.value))} /><button type="button" aria-label="Increase font size" onClick={() => step(1)}>A+</button><output>{size} px</output></div></div></div>
+      <div className="reader-page-meta">{metrics(a)}{button(a)}</div>
+      <div className="article-text reader-page-text" style={{ fontSize: size }}>{a.body.split(/\n\s*\n/).filter(Boolean).map((t, i) => <p key={i}>{t}</p>)}{a.file && <p><a href={a.file} target="_blank" rel="noreferrer">Open attached file</a></p>}</div></>}
+  </div></section>
+}
 
+export function SubmitArticle() {
+  const { user } = useAuth()
+  const [mine, setMine] = useState<{ id: number; title: string; status: string }[]>([])
+  const [msg, setMsg] = useState('')
+  const canSubmit = !!user?.is_subscribed
+  const loadMine = useCallback(() => { if (user) api.get('/api/v1/library/submissions/mine/').then(r => setMine(r.data)).catch(() => {}) }, [user])
+  useEffect(loadMine, [loadMine])
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget, v = new FormData(form)
@@ -74,26 +115,11 @@ export default function Inkwell() {
     catch { setMsg('Your article could not be submitted.') }
   }
 
-  return <section className="section"><div className="wrap portal-split">
-    <div className="portal-column">
-      <div className="sectionhead"><div><div className="eyebrow">Read &amp; Reflect</div><h2>Hikmah Inkwell</h2></div></div>
-      <p className="lede portal-intro">Read articles published after editorial review. Explore reflections, Islamic scholarship and contemporary Muslim life.</p>
-      <div className="library-tools"><label htmlFor="article-search">Search the Library</label><input id="article-search" type="search" placeholder="Search by title, author or category" value={q} onChange={e => setQ(e.target.value)} /></div>
-      {!q && all.length > 0 && <div className="latest-section"><h3 className="top-articles-heading">Latest Article</h3>{card([...all].sort(newest)[0], true)}</div>}
-      <section className="archive-section">
-        <div className="archive-head"><div className="eyebrow">Explore by genre</div><h3>All Articles</h3><p>Browse the complete published collection by topic.</p></div>
-        <div className="archive-filters" role="group" aria-label="Article genres">{['', ...genres].map(g =>
-          <button key={g} type="button" className="archive-filter" aria-pressed={genre === g} onClick={() => { setGenre(g); setLimit(9) }}>{g || 'All Articles'} ({g ? all.filter(a => a.category === g).length : all.length})</button>)}</div>
-        <div className="archive-sort"><label htmlFor="archive-sort">Sort by</label><select id="archive-sort" value={sort} onChange={e => setSort(e.target.value)}>
-          <option value="newest">Newest first</option><option value="popular">Most viewed</option><option value="liked">Most liked</option><option value="title">Title A–Z</option></select></div>
-        <p className="article-list-status">{matches.length ? `Showing ${Math.min(limit, matches.length)} of ${matches.length} articles` : ''}</p>
-        <div className="library-grid">{matches.slice(0, limit).map(a => card(a))}{!matches.length && <div className="empty-state">{state === 'loading' ? 'Loading…' : 'No published articles match this selection.'}</div>}</div>
-        {matches.length > limit && <button type="button" className="btn secondary" onClick={() => setLimit(limit + 9)}>Show More Articles</button>}
-      </section>
-    </div>
+  return <div className="pageview"><Banner /><section className="section"><div className="wrap inkwell-submission">
+    <div className="reader-nav"><Link className="btn secondary" to="/library">← Back to Library</Link></div>
     <form className="form" id="article-form" onSubmit={submit}>
       <h3>Submit an Article</h3>
-      <p className="formintro">Article submissions are available to Learner and Advanced Learner subscribers. <Link to="/account?mode=signup">Explore learning plans</Link> or <Link to="/account?mode=login">log in</Link> to submit and track your work.</p>
+      <p className="formintro">Article submissions are available to Standard and Premium subscribers. <Link to="/account?mode=signup">Explore learning plans</Link> or <Link to="/account?mode=login">log in</Link> to submit and track your work.</p>
       <div className="fields">
         <div className="field"><label htmlFor="article-title">Article Title *</label><input id="article-title" name="title" maxLength={180} required /></div>
         <div className="field"><label htmlFor="article-category">Category *</label><select id="article-category" name="category" required defaultValue=""><option value="">Select a genre</option>{genres.map(g => <option key={g}>{g}</option>)}</select></div>
@@ -106,11 +132,5 @@ export default function Inkwell() {
       <button className="btn" type="submit" disabled={!canSubmit}>Submit for Approval →</button>
       {mine.length > 0 && <><h3>My Submissions</h3>{mine.map(m => <p key={m.id}>{m.title}: {m.status}</p>)}</>}
     </form>
-    <dialog ref={dialog} className="article-reader" onClose={() => setOpen(null)}>{open && <>
-      <div className="reader-head"><div><div className="eyebrow">{open.category}</div><h2>{open.title}</h2><p className="article-byline">{open.author} · {date(open)} · {readingTime(open)}</p>{metrics(open)}</div>
-        <button type="button" className="lecture-player-close" aria-label="Close article" onClick={() => dialog.current?.close()}>×</button></div>
-      <div className="article-text">{open.body.split(/\n\s*\n/).filter(Boolean).map((t, i) => <p key={i}>{t}</p>)}{open.file && <p><a href={open.file} target="_blank" rel="noreferrer">Open attached file</a></p>}</div>
-      <button type="button" className="btn secondary reader-close" onClick={() => dialog.current?.close()}>Back to Library</button></>}
-    </dialog>
-  </div></section>
+  </div></section></div>
 }

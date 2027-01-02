@@ -17,3 +17,19 @@
 .portal .adminnav { margin-top: 32px; } .portal .adminnav a.active { background: var(--deep); color: var(--white); }
 .portal .wrap.adminnav { width: min(1200px, calc(100% - 48px)); margin: 32px auto 0; } .portal .adminnav a { text-decoration: none; }
 .portal .surahlist { display: flex; flex-wrap: wrap; gap: 8px; max-height: 260px; overflow: auto; margin-bottom: 20px; }
+.portal .hikmah-banner .ticker { display: inline-flex; gap: 64px; padding-left: 100%; animation: hikmah-ticker 28s linear infinite; color: var(--white); font-weight: 700; }
+.portal .hikmah-banner .ticker a { padding: 0; animation: none; }
+.portal .hikmah-banner:hover .ticker, .portal .hikmah-banner:focus-within .ticker { animation-play-state: paused; }
+.portal .introvideo { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; background: var(--deep); }
+@media (prefers-reduced-motion: reduce) { .portal .hikmah-banner .ticker { animation: none; padding: 0 16px; flex-wrap: wrap; } }
+.portal .study { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
+.portal .curriculum, .portal .curriculum > div { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.portal .curriculum .chip { text-align: left; border-radius: 7px; }
+.portal .screen { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; background: var(--deep); }
+.portal .screen.reading { aspect-ratio: auto; min-height: 60vh; padding: 32px; background: var(--ivory); border: 1px solid var(--line); }
+.portal .screen.empty-state { display: flex; flex-direction: column; justify-content: center; align-items: center; background: var(--ivory); }
+.portal .replies { margin-left: 24px; }
+@media (max-width: 860px) { .portal .study { grid-template-columns: 1fr; } }
+.portal .certificate { border: 6px double var(--teal); background: var(--ivory); text-align: center; padding: 48px 24px; margin-bottom: 20px; }
+.portal .certificate-emblem { width: 72px; } .portal .certificate-signature { max-height: 80px; display: block; margin: 24px auto 0; }
+@media print { .portal header, .portal footer, .portal .hikmah-banner, .portal .no-print { display: none !important; } }

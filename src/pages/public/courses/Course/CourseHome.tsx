@@ -11,7 +11,7 @@ type Course = {
   long_description: string;
   duration: string;
   instructor_name: string;
-  rating: string;
+  average_rating: number | null;
   icon: string;
   tag: string;
   cover_image: string | null;
@@ -72,7 +72,7 @@ const CourseHome = () => {
             {c.cover_image && <img className="cardcover" src={getMediaUrl(c.cover_image) ?? undefined} alt="" loading="lazy" />}
             <div className="eyebrow">{[c.category_name, c.tag].filter(Boolean).join(' · ')}</div>
             <h3>{c.title}</h3><p>{c.description}</p>
-            <p className="article-byline">{[c.instructor_name, c.duration || 'Self-paced', c.rating && `Rating ${c.rating}`].filter(Boolean).join(' · ')}</p>
+            <p className="article-byline">{[c.instructor_name, c.duration || 'Self-paced', c.average_rating && `${c.average_rating} ★`].filter(Boolean).join(' · ')}</p>
             <Link className="btn" to={`/courses/${c.id}`}>View course</Link>
           </article>)}
         </div>

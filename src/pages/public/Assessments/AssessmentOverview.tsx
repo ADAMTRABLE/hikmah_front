@@ -88,7 +88,7 @@ const AssessmentOverview = () => {
         <h1>{assessment.name}</h1>
         <div className="assessment-overview-meta">
           <span><i className="fas fa-list-check"></i> {assessment.question_count} question{assessment.question_count !== 1 ? 's' : ''}</span>
-          <span><i className="fas fa-bullseye"></i> {assessment.passmark}% to pass</span>
+          <span><i className="fas fa-bullseye"></i> {assessment.assessment_type === 'Exam' ? `${assessment.passmark}% to pass` : 'No pass mark'}</span>
           <span><i className="fas fa-clock"></i> {assessment.time_limit_minutes ? `${assessment.time_limit_minutes} min` : 'Untimed'}</span>
           <span><i className="fas fa-repeat"></i> {assessment.max_attempts ? `${assessment.max_attempts} attempt${assessment.max_attempts !== 1 ? 's' : ''} allowed` : 'Unlimited attempts'}</span>
         </div>

@@ -1,490 +1,121 @@
-import { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import './QuranArabicCourse.css';
-import api from '../../../../services/api';
+import { useEffect, useState, type FormEvent } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import api from '../../../../services/api'
+import { useAuth } from '../../../../context/AuthContext'
 
-type Resource = {
-  id: number;
-  title: string;
-  url: string | null;
-  resource_format: 'video' | 'audio' | 'pdf';
-  position: number;
-  is_locked: boolean;
-};
+interface Resource { id: number; title: string; url: string | null; resource_format: string }
+interface Lesson { id: number; title: string; description: string; notes: string; is_locked: boolean; lock_reason: string | null; resources: Resource[] }
+interface Course { id: number; title: string; instructor_name: string; average_rating: number | null; rating_count: number; my_rating: number | null; topics: { id: number; title: string; subtopics: Lesson[] }[] }
+interface Comment { id: number; parent: number | null; text: string; name: string; is_instructor: boolean }
+interface Test { id: number; name: string; assessment_type: string; topic: number | null }
 
-type SubTopic = {
-  id: number;
-  title: string;
-  description: string;
-  position: number;
-  resources: Resource[];
-};
+const embed = (url: string) => url.replace(/youtu\.be\/|youtube\.com\/watch\?v=/, 'youtube.com/embed/').replace(/\/\/(www\.)?vimeo\.com\//, '//player.vimeo.com/video/').split('&')[0]
+const isFile = (url: string) => /\.(mp4|webm)(\?|$)/i.test(url)
+const Notes = ({ text }: { text: string }) => <>{text.split(/\n\s*\n/).map((t, i) => <p key={i}>{t}</p>)}</>
 
-type Topic = {
-  id: number;
-  title: string;
-  description: string;
-  position: number;
-  subtopics: SubTopic[];
-};
-
-type Course = {
-  id: number;
-  title: string;
-  description: string;
-  long_description: string;
-  duration: string;
-  instructor_name: string;
-  rating: string;
-  topics: Topic[];
-};
-
-const STORAGE_KEY = (courseId: string) => `hikmah_progress_${courseId}`;
-
-const QuranArabicCourse = () => {
-  const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
-  const [course, setCourse] = useState<Course | null>(null);
-  const [activeResource, setActiveResource] = useState<Resource | null>(null);
-  const [activeSubTopic, setActiveSubTopic] = useState<SubTopic | null>(null);
-  const [activeTopic, setActiveTopic] = useState<Topic | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [completedIds, setCompletedIds] = useState<number[]>([]);
-  const [expandedTopics, setExpandedTopics] = useState<number[]>([]);
-  const [assessments, setAssessments] = useState<{ id: number; name: string; assessment_type: string; question_count: number }[]>([]);
-
-  // Load saved progress
-  useEffect(() => {
-    if (id) {
-      const saved = localStorage.getItem(STORAGE_KEY(id));
-      if (saved) setCompletedIds(JSON.parse(saved));
-    }
-  }, [id]);
-
-  // Fetch assessments (module tests / final exam) for this course
-  useEffect(() => {
-    if (!id) return;
-    api.get(`/api/v1/courses/assessments/?course=${id}`)
-      .then((res) => setAssessments(res.data))
-      .catch(() => {});
-  }, [id]);
-
-  // Fetch course
-  useEffect(() => {
-    const fetchCourse = async () => {
-      try {
-        setIsLoading(true);
-        const response = await api.get(`/api/v1/courses/${id}/`);
-        const data: Course = response.data;
-        setCourse(data);
-
-        if (data.topics.length > 0) {
-          const firstTopic = data.topics[0];
-          setActiveTopic(firstTopic);
-          setExpandedTopics([firstTopic.id]);
-
-          if (firstTopic.subtopics.length > 0) {
-            const firstSubTopic = firstTopic.subtopics[0];
-            setActiveSubTopic(firstSubTopic);
-
-            if (firstSubTopic.resources.length > 0) {
-              setActiveResource(firstSubTopic.resources[0]);
-            }
-          }
-        }
-
-        // Enroll the student the moment they open a course (safe to call repeatedly).
-        // Silently ignored if not signed in — local progress still works either way.
-        api.post(`/api/v1/courses/${id}/enroll/`).catch(() => {});
-      } catch {
-        setError('Failed to load course. Please try again later.');
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    fetchCourse();
-  }, [id]);
-
-  // Flatten all resources for prev/next navigation
-  const allResources = course?.topics.flatMap(topic =>
-    topic.subtopics.flatMap(subtopic =>
-      subtopic.resources.map(resource => ({
-        ...resource,
-        subtopicId: subtopic.id,
-        topicId: topic.id,
-      }))
-    )
-  ) ?? [];
-
-  const activeIndex = allResources.findIndex(r => r.id === activeResource?.id);
-  const totalLessons = allResources.length;
-  const completedCount = completedIds.filter(cid =>
-    allResources.some(r => r.id === cid)
-  ).length;
-  const progressPercent = totalLessons > 0
-    ? Math.round((completedCount / totalLessons) * 100)
-    : 0;
-
-  const markCompleted = (resourceId: number) => {
-    if (!completedIds.includes(resourceId)) {
-      const updated = [...completedIds, resourceId];
-      setCompletedIds(updated);
-      if (id) localStorage.setItem(STORAGE_KEY(id), JSON.stringify(updated));
-
-      // If this was the last resource in its lesson, record the lesson as complete
-      // server-side so it shows up on the My Learning page.
-      const resourceEntry = allResources.find(r => r.id === resourceId);
-      if (resourceEntry) {
-        const parentTopic = course?.topics.find(t => t.id === resourceEntry.topicId);
-        const parentSubTopic = parentTopic?.subtopics.find(s => s.id === resourceEntry.subtopicId);
-        const allDone = parentSubTopic?.resources.every(
-          r => r.id === resourceId || updated.includes(r.id)
-        );
-        if (parentSubTopic && allDone) {
-          api.post(`/api/v1/courses/subtopics/${parentSubTopic.id}/complete/`).catch(() => {});
-        }
-      }
-    }
-  };
-
-  const handleResourceSelect = (resource: Resource, subtopic: SubTopic, topic: Topic) => {
-    setActiveResource(resource);
-    setActiveSubTopic(subtopic);
-    setActiveTopic(topic);
-    if (!expandedTopics.includes(topic.id)) {
-      setExpandedTopics(prev => [...prev, topic.id]);
-    }
-  };
-
-  const toggleTopic = (topicId: number) => {
-    setExpandedTopics(prev =>
-      prev.includes(topicId)
-        ? prev.filter(t => t !== topicId)
-        : [...prev, topicId]
-    );
-  };
-
-  const navigateResource = (direction: 'prev' | 'next') => {
-    if (!course) return;
-    let targetIndex = activeIndex;
-    if (direction === 'prev' && activeIndex > 0) targetIndex = activeIndex - 1;
-    else if (direction === 'next' && activeIndex < allResources.length - 1) targetIndex = activeIndex + 1;
-    else return;
-
-    const target = allResources[targetIndex];
-    const parentTopic = course.topics.find(t => t.id === target.topicId);
-    const parentSubTopic = parentTopic?.subtopics.find(s => s.id === target.subtopicId);
-
-    if (parentTopic && parentSubTopic) {
-      setActiveTopic(parentTopic);
-      setActiveSubTopic(parentSubTopic);
-      setActiveResource(target);
-      if (!expandedTopics.includes(parentTopic.id)) {
-        setExpandedTopics(prev => [...prev, parentTopic.id]);
-      }
-      if (direction === 'next' && activeResource) {
-        markCompleted(activeResource.id);
-      }
-    }
-  };
-
-  const getEmbedUrl = (url: string) => {
-    if (url.includes('youtube.com/watch')) {
-      const videoId = url.split('v=')[1]?.split('&')[0];
-      return `https://www.youtube.com/embed/${videoId}`;
-    }
-    if (url.includes('youtu.be/')) {
-      const videoId = url.split('youtu.be/')[1];
-      return `https://www.youtube.com/embed/${videoId}`;
-    }
-    return url;
-  };
-
-  if (isLoading) return (
-    <div className="player-loading">
-      <i className="fas fa-spinner fa-spin"></i>
-      <p>Loading course...</p>
-    </div>
-  );
-
-  if (error) return (
-    <div className="player-error">
-      <i className="fas fa-exclamation-circle"></i>
-      <p>{error}</p>
-      <Link to="/courses" className="back-link-dark">← Back to Courses</Link>
-    </div>
-  );
-
-  if (!course) return null;
-
-  return (
-    <div className="course-container">
-
-      {/* Top Header */}
-      <header className="course-header">
-        <div className="header-content">
-          <div className="header-text">
-            <Link to="/courses" className="back-link">← Back to Courses</Link>
-            <h1>{course.title}</h1>
-          </div>
-          <div className="header-meta">
-            <div className="course-meta">
-              <span><i className="fas fa-clock"></i> {course.duration || 'TBD'}</span>
-              <span><i className="fas fa-user"></i> {course.instructor_name}</span>
-              <span><i className="fas fa-star"></i> {course.rating || 'New'}</span>
-              <span><i className="fas fa-book-open"></i> {course.topics.length} modules</span>
-            </div>
-            <div className="course-progress-bar">
-              <div className="progress-track">
-                <div className="progress-fill" style={{ width: `${progressPercent}%` }}></div>
-              </div>
-              <span>{progressPercent}% complete · {completedCount}/{totalLessons} lessons</span>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Body */}
-      <div className="course-main-content">
-
-        {/* LEFT — Sidebar always visible */}
-        <div className="syllabus-sidebar">
-          <div className="sidebar-header">
-            <h3>Course Content</h3>
-            <span className="lesson-count">{completedCount}/{totalLessons}</span>
-          </div>
-
-          <div className="syllabus-list">
-            {course.topics.map((topic) => {
-              const isExpanded = expandedTopics.includes(topic.id);
-              const isActiveModule = activeTopic?.id === topic.id;
-
-              return (
-                <div key={topic.id} className="module">
-
-                  {/* Module header */}
-                  <div
-                    className={`module-title ${isActiveModule ? 'active-module' : ''}`}
-                    onClick={() => toggleTopic(topic.id)}
-                  >
-                    <i className={`fas ${isExpanded ? 'fa-folder-open' : 'fa-folder'}`}></i>
-                    <span>{topic.title}</span>
-                    <small>{topic.subtopics.length} lessons</small>
-                    <i className={`fas fa-chevron-${isExpanded ? 'up' : 'down'} chevron`}></i>
-                  </div>
-
-                  {/* Subtopics */}
-                  {isExpanded && (
-                    <div className="lessons-list">
-                      {topic.subtopics.length === 0 ? (
-                        <div className="no-lessons">No lessons yet</div>
-                      ) : (
-                        topic.subtopics.map((subtopic) => {
-                          const isActiveSubTopic = activeSubTopic?.id === subtopic.id;
-                          const subtopicCompleted = subtopic.resources.length > 0 &&
-                            subtopic.resources.every(r => completedIds.includes(r.id));
-
-                          return (
-                            <div key={subtopic.id} className="subtopic-group">
-
-                              {/* Subtopic header */}
-                              <div className={`subtopic-title ${isActiveSubTopic ? 'active-subtopic' : ''}`}>
-                                <i
-                                  className={`fas ${subtopicCompleted ? 'fa-check-circle' : 'fa-circle'} subtopic-dot`}
-                                  style={{
-                                    color: subtopicCompleted ? 'var(--teal)'
-                                      : isActiveSubTopic ? 'var(--primary)'
-                                      : 'var(--line)'
-                                  }}
-                                ></i>
-                                <span>{subtopic.title}</span>
-                                <small>{subtopic.resources.length}</small>
-                              </div>
-
-                              {/* Resources */}
-                              {subtopic.resources.map((resource) => {
-                                const isActive = activeResource?.id === resource.id;
-                                const isCompleted = completedIds.includes(resource.id);
-                                return (
-                                  <div
-                                    key={resource.id}
-                                    className={`lesson-item ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''} ${resource.is_locked ? 'locked-row' : ''}`}
-                                    onClick={() => handleResourceSelect(resource, subtopic, topic)}
-                                  >
-                                    <div className="lesson-play-icon">
-                                      {isCompleted ? (
-                                        <i className="fas fa-check-circle" style={{ color: 'var(--teal)' }}></i>
-                                      ) : isActive ? (
-                                        <i className="fas fa-play-circle" style={{ color: 'var(--primary)' }}></i>
-                                      ) : (
-                                        <i className={`fas ${
-                                          resource.resource_format === 'video' ? 'fa-play-circle' :
-                                          resource.resource_format === 'audio' ? 'fa-headphones' :
-                                          'fa-file-pdf'
-                                        }`} style={{ color: 'var(--muted)' }}></i>
-                                      )}
-                                    </div>
-                                    <div className="lesson-info">
-                                      <div className="lesson-title">
-                                        {resource.title}
-                                        {resource.is_locked && (
-                                          <i className="fas fa-lock lock-badge" title="Subscribe to unlock"></i>
-                                        )}
-                                      </div>
-                                      <div className="lesson-duration">{resource.resource_format}</div>
-                                    </div>
-                                    {isActive && (
-                                      <i className="fas fa-circle" style={{ color: 'var(--primary)', fontSize: '0.4rem' }}></i>
-                                    )}
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          );
-                        })
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          {assessments.length > 0 && (
-            <div className="syllabus-assessments">
-              <h4>Tests &amp; Exam</h4>
-              {assessments.map((a) => (
-                <Link key={a.id} to={`/assessments/${a.id}`} className="assessment-link">
-                  <i className={`fas ${a.assessment_type === 'Exam' ? 'fa-award' : 'fa-file-circle-check'}`}></i>
-                  <span>{a.name}</span>
-                  <span className="assessment-link-count">{a.question_count} Qs</span>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* RIGHT — Player always on the right */}
-        {activeResource ? (
-          <div className="video-content-area">
-            <div className="video-player-container">
-
-              {activeResource.is_locked ? (
-                <div className="locked-panel">
-                  <div className="locked-icon"><i className="fas fa-lock"></i></div>
-                  <h3>This lesson is locked</h3>
-                  <p>Subscribe to unlock every course and lesson on Hikmah for a full year.</p>
-                  <button className="unlock-btn" onClick={() => navigate('/subscribe')}>
-                    Subscribe to unlock
-                  </button>
-                </div>
-              ) : (
-              <>
-              {/* Video */}
-              {activeResource.resource_format === 'video' && (
-                <div className="video-player">
-                  <iframe
-                    src={getEmbedUrl(activeResource.url ?? '')}
-                    title={activeResource.title}
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  ></iframe>
-                </div>
-              )}
-
-              {/* Audio */}
-              {activeResource.resource_format === 'audio' && (
-                <div className="audio-player-wrapper">
-                  <i className="fas fa-headphones audio-icon"></i>
-                  <h3>{activeResource.title}</h3>
-                  <audio controls style={{ width: '100%' }}>
-                    <source src={activeResource.url ?? ''} />
-                    Your browser does not support the audio element.
-                  </audio>
-                </div>
-              )}
-
-                  {/* PDF viewer */}
-{activeResource.resource_format === 'pdf' && (
-  <div className="pdf-wrapper">
-    <i className="fas fa-file-pdf pdf-icon"></i>
-    <h3>{activeResource.title}</h3>
-
-    <a
-      href={activeResource.url ?? '#'}
-      target="_blank"
-      rel="noreferrer"
-      className="pdf-open-btn"
-    >
-      <i className="fas fa-download"></i> Open PDF
-    </a>
+function Discussion({ lesson, moderator }: { lesson: number; moderator: boolean }) {
+  const url = `/api/v1/courses/subtopics/${lesson}/comments/`
+  const [items, setItems] = useState<Comment[] | null>(null)
+  const [reply, setReply] = useState<number | null>(null)
+  const [msg, setMsg] = useState('')
+  useEffect(() => { setItems(null); setMsg(''); api.get(url).then(r => setItems(r.data)).catch(e => setMsg(e.response?.data?.detail ?? 'Log in to join the discussion.')) }, [url])
+  const send = async (e: FormEvent<HTMLFormElement>, parent: number | null) => {
+    e.preventDefault()
+    const form = e.currentTarget
+    try { setItems((await api.post(url, { text: new FormData(form).get('text'), parent })).data); form.reset(); setReply(null) }
+    catch { setMsg('Your comment could not be sent.') }
+  }
+  const box = (parent: number | null) => <form onSubmit={e => send(e, parent)}><div className="field">
+    <textarea name="text" aria-label={parent ? 'Your reply' : 'Your comment'} placeholder={parent ? 'Write a reply' : 'Ask a question or leave a comment'} maxLength={2000} required /></div><button className="btn">{parent ? 'Reply' : 'Comment'}</button></form>
+  const remove = async (cid: number) => {
+    if (!window.confirm('Delete this comment?')) return
+    try { await api.delete(`/api/v1/courses/comments/${cid}/`); setItems((await api.get(url)).data) }
+    catch { setMsg('The comment could not be deleted.') }
+  }
+  const line = (c: Comment) => <p><strong>{c.name}{c.is_instructor ? ' (Instructor)' : ''}:</strong> {c.text}
+    {moderator && <button type="button" className="linkbtn" onClick={() => remove(c.id)}> Delete</button>}</p>
+  return <div className="form"><h3>Discussion</h3>
+    <p role="status">{msg}</p>
+    {items?.filter(c => !c.parent).map(c => <div key={c.id}>{line(c)}
+      <div className="replies">{items.filter(r => r.parent === c.id).map(r => <div key={r.id}>{line(r)}</div>)}
+        {reply === c.id ? box(c.id) : <button type="button" className="linkbtn" onClick={() => setReply(c.id)}>Reply</button>}</div></div>)}
+    {items && box(null)}
   </div>
-)}
-              </>
-              )}
-              {/* Lesson Info */}
-              <div className="video-info">
-                <div className="video-info-top">
-                  <div>
-                    <h2>{activeResource.title}</h2>
-                    <p className="lesson-topic-name">
-                      <i className="fas fa-folder"></i> {activeTopic?.title}
-                      <i className="fas fa-chevron-right" style={{ fontSize: '0.7rem', margin: '0 0.3rem' }}></i>
-                      {activeSubTopic?.title}
-                    </p>
-                    <p className="lesson-description">{activeSubTopic?.description}</p>
-                  </div>
-                  <button
-                    className={`mark-complete-btn ${completedIds.includes(activeResource.id) ? 'already-done' : ''}`}
-                    onClick={() => markCompleted(activeResource.id)}
-                  >
-                    {completedIds.includes(activeResource.id)
-                      ? <><i className="fas fa-check"></i> Completed</>
-                      : <><i className="far fa-check-circle"></i> Mark Complete</>
-                    }
-                  </button>
-                </div>
-                <div className="lesson-meta">
-                  <span>Resource {activeIndex + 1} of {totalLessons}</span>
-                  <span className="format-badge">{activeResource.resource_format}</span>
-                </div>
-              </div>
+}
 
-              {/* Navigation */}
-              <div className="video-navigation">
-                <button
-                  className="nav-btn prev"
-                  onClick={() => navigateResource('prev')}
-                  disabled={activeIndex === 0}
-                >
-                  <i className="fas fa-arrow-left"></i> Previous
-                </button>
-                <button
-                  className="nav-btn next"
-                  onClick={() => navigateResource('next')}
-                  disabled={activeIndex === allResources.length - 1}
-                >
-                  Next <i className="fas fa-arrow-right"></i>
-                </button>
-              </div>
+export default function QuranArabicCourse() {
+  const { id } = useParams()
+  const { isAuthenticated, user } = useAuth()
+  const navigate = useNavigate()
+  const [course, setCourse] = useState<Course | null>(null)
+  const [lessonId, setLessonId] = useState<number | null>(null)
+  const [done, setDone] = useState<number[]>([])
+  const [tests, setTests] = useState<Test[]>([])
+  const [msg, setMsg] = useState('')
+  const load = () => api.get(`/api/v1/courses/${id}/`).then(r => setCourse(r.data)).catch(() => setMsg('Could not load this course.'))
+  useEffect(() => {
+    load()
+    api.get(`/api/v1/courses/assessments/?course=${id}`).then(r => setTests(r.data)).catch(() => {})
+    if (!isAuthenticated) return
+    // Enrol first: the discussion and rating are for enrolled students
+    api.post(`/api/v1/courses/${id}/enroll/`).then(() => setLessonId(x => x)).catch(e => setMsg(e.response?.data?.detail ?? ''))
+    api.get(`/api/v1/courses/${id}/progress/`).then(r => setDone(r.data.completed_subtopic_ids)).catch(() => {})
+  }, [id, isAuthenticated])
 
-            </div>
+  if (!course) return <section className="section"><div className="wrap empty-state">{msg || 'Loading…'}</div></section>
+  const lessons = course.topics.flatMap(t => t.subtopics)
+  const index = Math.max(0, lessons.findIndex(l => l.id === lessonId))
+  const lesson = lessons[index]
+  const topic = course.topics.find(t => t.subtopics.some(l => l.id === lesson?.id))
+  const video = lesson?.resources.find(r => r.resource_format === 'video' && r.url)
+  const others = lesson?.resources.filter(r => r.id !== video?.id) ?? []
+
+  const complete = async () => {
+    try { await api.post(`/api/v1/courses/subtopics/${lesson.id}/complete/`); setDone(d => [...d, lesson.id]) }
+    catch { setMsg('Log in to save your progress.') }
+  }
+  const rate = async (stars: number) => {
+    try { await api.post(`/api/v1/courses/${id}/rate/`, { stars }); load() }
+    catch (e) { setMsg((e as { response?: { data?: { detail?: string } } }).response?.data?.detail ?? 'Log in to rate this course.') }
+  }
+
+  const certificate = async () => {
+    try { navigate(`/certificate/${(await api.post(`/api/v1/courses/${id}/certificate/`)).data.number}`) }
+    catch (e) { setMsg((e as { response?: { data?: { detail?: string } } }).response?.data?.detail ?? 'Could not issue the certificate.') }
+  }
+
+  return <section className="section"><div className="wrap">
+    <Link to="/courses">← Back to Courses</Link><h2>{course.title}</h2>
+    <p className="article-byline">{course.instructor_name} · {course.average_rating ? `${course.average_rating} ★ (${course.rating_count})` : 'Not yet rated'} · {done.filter(d => lessons.some(l => l.id === d)).length} of {lessons.length} lessons complete</p>
+    {isAuthenticated && <button type="button" className="btn secondary" onClick={certificate}>Get certificate</button>}
+    <p role="status">{msg}</p>
+    <div className="study">
+      <nav className="curriculum">{course.topics.map(t => <div key={t.id}><h4>{t.title}</h4>
+        {t.subtopics.map(l => <button key={l.id} type="button" className="chip" aria-pressed={l.id === lesson?.id} onClick={() => setLessonId(l.id)}>{done.includes(l.id) ? '✓ ' : ''}{l.is_locked ? '🔒 ' : ''}{l.title}</button>)}
+        {tests.filter(x => x.topic === t.id).map(x => <Link key={x.id} to={`/assessments/${x.id}`}>Test: {x.name}</Link>)}</div>)}
+        {tests.filter(x => !x.topic).map(x => <Link key={x.id} className="btn secondary" to={`/assessments/${x.id}`}>{x.name}</Link>)}
+      </nav>
+      {!lesson ? <div className="empty-state">No lessons have been added yet.</div> : <div>
+        <h3>{topic?.title}: {lesson.title}</h3>
+        {lesson.is_locked ? <div className="screen empty-state">{lesson.lock_reason === 'test' ? <p>Take the earlier module test and read your corrections to open this module.</p>
+              : <><p>This topic is for subscribers.</p><Link className="btn" to="/account">Subscribe to unlock</Link></>}</div>
+          : video ? isFile(video.url!) ? <video className="screen" controls src={video.url!} />
+            : <iframe className="screen" title={video.title} src={embed(video.url!)} allow="fullscreen; encrypted-media; picture-in-picture" allowFullScreen />
+          : <div className="screen reading">{lesson.notes ? <Notes text={lesson.notes} /> : <p>{lesson.description || 'No video or notes yet.'}</p>}</div>}
+        {!lesson.is_locked && <>
+          {(others.length > 0 || (video && lesson.notes)) && <div className="form"><h3>Resources</h3>
+            {video && lesson.notes && <details><summary>Lesson notes</summary><Notes text={lesson.notes} /></details>}
+            {others.map(r => r.resource_format === 'audio' ? <div key={r.id}><p>{r.title}</p><audio controls src={r.url ?? ''} /></div>
+              : <p key={r.id}><a href={r.url ?? '#'} target="_blank" rel="noreferrer">{r.title}</a></p>)}</div>}
+          <div className="actions">
+            <button type="button" className="btn secondary" disabled={index === 0} onClick={() => setLessonId(lessons[index - 1].id)}>← Previous</button>
+            <button type="button" className="btn" disabled={done.includes(lesson.id)} onClick={complete}>{done.includes(lesson.id) ? 'Completed' : 'Mark complete'}</button>
+            <button type="button" className="btn secondary" disabled={index === lessons.length - 1} onClick={() => setLessonId(lessons[index + 1].id)}>Next →</button>
           </div>
-        ) : (
-          <div className="video-content-area">
-            <div className="no-content">
-              <i className="fas fa-play-circle"></i>
-              <h3>Select a lesson to begin</h3>
-              <p>Choose a lesson from the sidebar to start learning.</p>
-            </div>
-          </div>
-        )}
-
-      </div>
+          {isAuthenticated ? <Discussion lesson={lesson.id} moderator={!!user?.is_staff} /> : <p><Link to="/account">Log in</Link> to join the discussion.</p>}
+        </>}
+        {isAuthenticated && <p>{course.my_rating ? `You rated this course ${course.my_rating} ★` : <>Rate this course: {[1, 2, 3, 4, 5].map(n => <button key={n} type="button" className="chip" onClick={() => rate(n)}>{n} ★</button>)}</>}</p>}
+      </div>}
     </div>
-  );
-};
-
-export default QuranArabicCourse;
+  </div></section>
+}

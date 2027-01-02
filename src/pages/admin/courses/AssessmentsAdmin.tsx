@@ -90,7 +90,7 @@ const AssessmentsAdmin = () => {
       options: [{ value: '', label: 'Whole Course (Exam)' }, ...topics.map((t) => ({ value: t.id, label: t.title }))],
       helpText: 'Leave as "Whole Course" for a cumulative final exam',
     },
-    { name: 'passmark', label: 'Passmark (%)', type: 'number', required: true, placeholder: 'e.g. 60' },
+    { name: 'passmark', label: 'Pass mark % (final exam only)', type: 'number', defaultValue: 0, placeholder: 'e.g. 60' },
     { name: 'time_limit_minutes', label: 'Time Limit (minutes)', type: 'number', helpText: 'Blank = untimed' },
     { name: 'max_attempts', label: 'Max Attempts', type: 'number', helpText: 'Blank = unlimited' },
     { name: 'shuffle_questions', label: 'Shuffle question order per attempt', type: 'checkbox', fullWidth: true },

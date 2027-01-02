@@ -84,7 +84,7 @@ const AssessmentReview = () => {
       <div className={`assessment-result-banner ${attempt.passed ? 'passed' : 'failed'}`}>
         <i className={`fas ${attempt.passed ? 'fa-circle-check' : 'fa-circle-xmark'}`}></i>
         <div>
-          <h1>{attempt.passed ? 'You passed!' : 'Not quite there'}</h1>
+          <h1>{(attempt as { is_module_test?: boolean }).is_module_test ? 'Your corrections' : attempt.passed ? 'You passed!' : 'Not quite there'}</h1>
           <p>{attempt.assessment_name} &middot; Attempt {attempt.attempt_number}</p>
         </div>
         <div className="assessment-result-score">
@@ -93,6 +93,7 @@ const AssessmentReview = () => {
         </div>
       </div>
 
+      <p><Link className="assessment-btn-primary" to={`/courses/${(attempt as { course_id?: number }).course_id}`}>Continue the course</Link></p>
       <div className="assessment-review-list">
         {answers.map((answer, index) => {
           const isCorrect = answer.points_earned >= answer.question_points;

@@ -36,7 +36,7 @@ const columns: ColumnConfig<UserRow>[] = [
     label: 'Role',
     render: (row) => (
       <span className={`${styles.badge} ${row.is_staff ? styles.badgeApproved : styles.badgeNeutral}`}>
-        {row.is_staff ? 'Admin' : 'Student'}
+        {row.is_staff ? 'Admin' : 'Student'}{row.is_inkwell ? ' · Inkwell' : ''}
       </span>
     ),
   },
@@ -57,8 +57,8 @@ const columns: ColumnConfig<UserRow>[] = [
 ];
 
 const fields: FieldConfig[] = [
-  { name: 'first_name', label: 'First Name', type: 'text', required: true },
-  { name: 'last_name', label: 'Last Name', type: 'text', required: true },
+  { name: 'first_name', label: 'First Name', type: 'text' },
+  { name: 'last_name', label: 'Last Name', type: 'text' },
   { name: 'username', label: 'Username', type: 'text', required: true },
   { name: 'email', label: 'Email', type: 'email', required: true },
   { name: 'contact', label: 'Contact Phone', type: 'text' },
@@ -91,7 +91,7 @@ const UsersAdmin = () => (
     fields={fields}
     searchableKeys={['username', 'email', 'first_name', 'last_name']}
     createLabel="Add User"
-    transformBeforeSubmit={(values) => ({ ...values, is_subscribed: false })}
+    transformBeforeSubmit={(values) => ({ ...values, date_of_birth: values.date_of_birth || null })}
   />
 );
 

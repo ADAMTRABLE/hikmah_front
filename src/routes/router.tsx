@@ -1,3 +1,7 @@
+import CertificatePage from '../portal/CertificatePage'
+import Tafsir from '../portal/Tafsir'
+import TafsirAdmin from '../pages/admin/TafsirAdmin'
+import SiteSetup from '../pages/admin/SiteSetup'
 import InkwellDesk from '../portal/InkwellDesk'
 import EmailRequests from '../pages/admin/EmailRequests'
 import ResetPassword from '../portal/ResetPassword'
@@ -143,6 +147,8 @@ export const router = createBrowserRouter([
       { path: '/library', element: <LibraryTabs /> },
       { path: '/subscribe', element: <Plans /> },
       { path: '/about', element: <About /> },
+      { path: '/certificate/:number', element: <CertificatePage /> },
+      { path: '/tafsir', element: <Tafsir /> },
       { path: '/inkwell', element: <InkwellDesk /> },
       { path: '/reset-password', element: <ResetPassword /> },
       { path: '/programs', element: <Programs /> },
@@ -195,6 +201,8 @@ export const router = createBrowserRouter([
       { path: 'events/bookings/:id', element: <BookingDetail /> },
       { path: 'settings', element: <SubscriptionSettings /> },
       { path: 'email-requests', element: <EmailRequests /> },
+      { path: 'setup', element: <SiteSetup /> },
+      { path: 'tafsir', element: <TafsirAdmin /> },
     ],
   },
   {

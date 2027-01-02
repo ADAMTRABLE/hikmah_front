@@ -119,8 +119,8 @@ const CourseBuilder = () => {
         : { title: '', description: '', position: modules.length + 1 });
     } else if (m.kind === 'lesson') {
       setFormValues(m.action === 'edit'
-        ? { title: m.data.title, description: m.data.description, position: m.data.position }
-        : { title: '', description: '', position: 1 });
+        ? { title: m.data.title, description: m.data.description, notes: (m.data as { notes?: string }).notes ?? '', position: m.data.position }
+        : { title: '', description: '', notes: '', position: 1 });
     } else {
       setFormValues(m.action === 'edit'
         ? { title: m.data.title, url: m.data.url, resource_format: m.data.resource_format, position: m.data.position }
@@ -347,6 +347,14 @@ const CourseBuilder = () => {
                       value={(formValues.description as string) || ''}
                       onChange={(e) => setFormValues((p) => ({ ...p, description: e.target.value }))}
                     />
+                  </div>
+                )}
+
+                {modal.kind === 'lesson' && (
+                  <div className={styles.field}>
+                    <label>Lesson notes (fill the screen when there is no video)</label>
+                    <textarea rows={12} value={(formValues.notes as string) || ''}
+                      onChange={(e) => setFormValues((p) => ({ ...p, notes: e.target.value }))} />
                   </div>
                 )}
 

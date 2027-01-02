@@ -2,12 +2,13 @@ import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 're
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import Footer from './pages/Footer'
+import Announcements from './Announcements'
 import { modules } from './modules'
 import api from '../services/api'
 import './portal.css'
 import './theme.css'
 
-const nav = [['/', 'Home'], ['/about', 'About'], ['/programs', 'Programs'], ['/courses', 'Courses'], ['/library', 'Library'], ['/events', 'Events'], ['/team', 'Our Team'], ['/contact', 'Contact Us'], ['/faq', 'FAQs']]
+const nav = [['/', 'Home'], ['/about', 'About'], ['/programs', 'Programs'], ['/courses', 'Courses'], ['/library', 'Library'], ['/tafsir', 'Tafsir'], ['/events', 'Events'], ['/team', 'Our Team'], ['/contact', 'Contact Us'], ['/faq', 'FAQs']]
 
 export default function Layout({ children }: { children?: React.ReactNode }) {
   const { pathname } = useLocation()
@@ -99,6 +100,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
         <div className="nav-account"><Link className="account-link" to="/account">{user ? 'My Account' : 'Log In'}</Link></div>
       </nav>
     </div></header>
+    <Announcements />
     <main id="main">{children ?? <Outlet />}</main>
     <Footer />
     <dialog ref={dialog} className="lecture-player-dialog" onClose={() => { setVideo(''); setInfo(null) }}>

@@ -3,7 +3,7 @@ import Layout from '../portal/Layout'
 import PageBanner from '../portal/PageBanner'
 import { useAuth } from '../context/AuthContext'
 
-const navItems = [['/admin', 'Control Center'], ['/admin/users', 'Users'], ['/admin/courses', 'Courses'], ['/admin/library', 'Library'], ['/admin/events', 'Events & Instructors'], ['/admin/email-requests', 'Email Requests'], ['/inkwell', 'Inkwell Review'], ['/admin/settings', 'Subscription']]
+const navItems = [['/admin', 'Control Center'], ['/admin/users', 'Users'], ['/admin/courses', 'Courses'], ['/admin/library', 'Library'], ['/admin/events', 'Events & Instructors'], ['/admin/email-requests', 'Email Requests'], ['/inkwell', 'Inkwell Review'], ['/admin/tafsir', 'Tafsir'], ['/admin/setup', 'Setup'], ['/admin/settings', 'Subscription']]
 
 const AdminLayout = () => {
     const { user, isAuthenticated, isLoading } = useAuth();

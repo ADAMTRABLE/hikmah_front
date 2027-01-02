@@ -111,9 +111,9 @@ export default function QuranArabicCourse() {
           </div>
           <div className="study-tabs">{['Summary', 'Resources', 'Comments'].map(n => <button key={n} type="button" aria-selected={tab === n} onClick={() => setTab(n)}>{n}</button>)}</div>
           <div className="study-tab-content">
-            {tab === 'Summary' && (lesson.notes && video ? <Notes text={lesson.notes} /> : <p>{lesson.description || 'A lesson summary will appear here when the instructor adds one.'}</p>)}
-            {tab === 'Resources' && (others.length ? others.map(r => r.resource_format === 'audio' ? <div key={r.id}><p>{r.title}</p><audio controls src={r.url ?? ''} /></div>
-              : <p key={r.id}><a href={r.url ?? '#'} target="_blank" rel="noreferrer">{r.title}</a></p>) : <p>No resources for this lesson yet.</p>)}
+            {tab === 'Summary' && (<p>{lesson.description || 'A lesson summary will appear here when the instructor adds one.'}</p>)}
+            {tab === 'Resources' && <>{video && lesson.notes && <><h3>Lesson notes</h3><Notes text={lesson.notes} /></>}{others.length ? others.map(r => r.resource_format === 'audio' ? <div key={r.id}><p>{r.title}</p><audio controls src={r.url ?? ''} /></div>
+              : <p key={r.id}><a href={r.url ?? '#'} target="_blank" rel="noreferrer">{r.title}</a></p>)   : !(video && lesson.notes) && <p>No resources for this lesson yet.</p>}</>}
             {tab === 'Comments' && (isAuthenticated ? <Discussion lesson={lesson.id} moderator={!!user?.is_staff} /> : <p><Link to="/account">Log in</Link> to join the discussion.</p>)}
           </div>
         </>}
